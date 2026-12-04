@@ -17,6 +17,7 @@ Future<bool?> showUnlockContentDialog(BuildContext context) {
 
 /// Shows the unlock dialog only if the current user has no access yet.
 Future<void> ensureContentAccess(BuildContext context) async {
+  if (!AccessService.unlockPopupEnabled) return;
   if (await AccessService.instance.hasAccess()) return;
   if (!context.mounted) return;
   await showUnlockContentDialog(context);

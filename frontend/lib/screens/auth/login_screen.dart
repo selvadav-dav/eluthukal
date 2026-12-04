@@ -186,7 +186,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 16),
 
                     Text(
-                      'எழுத்துக்கள்',
+                      'DEVI TAMIL',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.catamaran(
                         fontSize: 28,

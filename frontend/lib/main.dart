@@ -12,6 +12,8 @@ import 'services/tamil_tts_service.dart';
 import 'theme/app_theme.dart';
 
 import 'screens/language/language_selection_screen.dart';
+import 'screens/legal/terms_acceptance_screen.dart';
+import 'services/terms_service.dart';
 import 'services/language_service.dart';
 
 void main() async {
@@ -39,6 +41,9 @@ void main() async {
 
   // Initialize Language Service
   await LanguageService.instance.init();
+
+  // Has the user accepted the current Terms & Privacy Policy?
+  await TermsService.instance.init();
 
   // Initialize Tamil TTS service at startup for zero-latency pronunciation
   unawaited(TamilTtsService.instance.init());
@@ -98,6 +103,10 @@ class _AgaramAppState extends State<AgaramApp> {
         Widget homeWidget;
         if (widget.initialScreen != null) {
           homeWidget = widget.initialScreen!;
+        } else if (!TermsService.instance.hasAccepted) {
+          homeWidget = TermsAcceptanceScreen(
+            onAccepted: () => setState(() {}),
+          );
         } else if (!lang.hasSelectedLanguage) {
           homeWidget = LanguageSelectionScreen(
             isInitialSetup: true,
@@ -118,7 +127,7 @@ class _AgaramAppState extends State<AgaramApp> {
         }
 
         return MaterialApp(
-          title: 'எழுத்துக்கள்',
+          title: 'DEVI TAMIL',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.theme,
           home: homeWidget,

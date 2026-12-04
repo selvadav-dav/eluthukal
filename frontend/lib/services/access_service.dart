@@ -19,6 +19,11 @@ class AccessService extends ChangeNotifier {
   AccessService._();
   static final AccessService instance = AccessService._();
 
+  /// ON/OFF switch for the "unlock lessons" popup (scratch code / payment).
+  /// false = popup never shows, everyone gets all content.
+  /// true  = popup shows after login for users who haven't unlocked yet.
+  static const bool unlockPopupEnabled = false;
+
   /// Shows the "skip for now" button in the dialog. Set false for production.
   static const bool sampleMode = true;
 

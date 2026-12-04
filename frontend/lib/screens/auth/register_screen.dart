@@ -158,7 +158,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const SizedBox(height: 14),
 
                     Text(
-                      'எழுத்துக்கள்',
+                      'DEVI TAMIL',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.catamaran(
                         fontSize: 26,

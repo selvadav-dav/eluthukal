@@ -567,7 +567,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'எழுத்துக்கள்',
+                                      'DEVI TAMIL',
                                       style: AppTextStyles.cardTitle.copyWith(
                                         fontSize: 18,
                                       ),
@@ -584,7 +584,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                           const SizedBox(height: 14),
                           Text(
-                            'எழுத்துக்கள் என்பது மழலையர் பள்ளி மற்றும் தொடக்கப் பள்ளி குழந்தைகளுக்காக உருவாக்கப்பட்ட வண்ணமயமான தமிழ் மொழிக் கற்றல் செயலியாகும்.',
+                            'DEVI TAMIL என்பது மழலையர் பள்ளி மற்றும் தொடக்கப் பள்ளி குழந்தைகளுக்காக உருவாக்கப்பட்ட வண்ணமயமான தமிழ் மொழிக் கற்றல் செயலியாகும்.',
                             style: AppTextStyles.bodyText.copyWith(
                               color: AppColors.textMuted,
                               fontSize: 14,

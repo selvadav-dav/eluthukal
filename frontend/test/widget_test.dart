@@ -30,7 +30,7 @@ void main() {
     await tester.pump();
 
     // Verify app brand and exact navigation labels
-    expect(find.text('அகரம்'), findsWidgets);
+    expect(find.text('DEVI TAMIL'), findsWidgets);
     expect(find.text('முகப்பு'), findsWidgets);
     expect(find.text('கற்றுக்கொள்வோம்'), findsWidgets);
     expect(find.text('விளையாடிக் கற்போம்'), findsWidgets);

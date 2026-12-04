@@ -1,11 +1,11 @@
 {
-    "name": "tamil",
-    "short_name": "tamil",
+    "name": "DEVI TAMIL",
+    "short_name": "DEVI TAMIL",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#010715",
+    "theme_color": "#010715",
+    "description": "DEVI TAMIL - Learn Tamil letters, words and reading.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

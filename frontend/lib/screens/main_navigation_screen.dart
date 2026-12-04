@@ -80,7 +80,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
       final message = isTamil
           ? 'செயலியை விட்டு வெளியேற மீண்டும் அழுத்தவும்'
-          : 'Press back again to exit Agaram';
+          : 'Press back again to exit DEVI TAMIL';
 
       final exitLabel = isTamil ? 'வெளியேறு' : 'Exit';
 
