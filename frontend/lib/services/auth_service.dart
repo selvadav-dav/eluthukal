@@ -23,6 +23,8 @@ class AuthService extends ChangeNotifier {
 
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: ['email', 'profile'],
+    // Web needs the OAuth client ID as clientId; Android uses it as serverClientId.
+    clientId: kIsWeb ? _googleWebClientId : null,
     serverClientId: kIsWeb ? null : _googleWebClientId,
   );
 
