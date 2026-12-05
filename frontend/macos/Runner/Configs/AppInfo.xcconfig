@@ -8,7 +8,7 @@
 PRODUCT_NAME = tamil
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.tamil
+PRODUCT_BUNDLE_IDENTIFIER = com.macvel.eluthukal
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.macvel. All rights reserved.

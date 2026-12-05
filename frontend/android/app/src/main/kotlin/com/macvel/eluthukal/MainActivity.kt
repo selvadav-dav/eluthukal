@@ -1,4 +1,4 @@
-package com.example.tamil
+package com.macvel.eluthukal
 
 import io.flutter.embedding.android.FlutterActivity
 
