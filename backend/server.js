@@ -117,6 +117,7 @@ app.get('/terms', (req, res) => {
 // Account deletion page (Google Play requires a web link; Privacy Policy clause 8.3)
 const deleteAccountForm = (message = '') => legalPage('Delete Account', `
     <h1>Delete your DEVI TAMIL APP account</h1>
+    <p class="meta">Devi Tamil app by Macvel Software Solutions Pvt Ltd</p>
     <p>Sign in with the email and password of the account you want to delete. This permanently removes the profile, learning progress, quiz results and stars from our servers. <strong>This cannot be undone.</strong></p>
     <p>For a child's account, this must be done by the parent or guardian who created it.</p>
     ${message}
@@ -132,7 +133,7 @@ const deleteAccountForm = (message = '') => legalPage('Delete Account', `
     <p><strong>Kept only where the law requires:</strong> limited records such as transaction records for tax and accounting, and security logs, for the period the law requires (Privacy Policy clause 8.4). Copies in our backups are overwritten within thirty (30) days.</p>
     <h2>Signed in with Google, or can't sign in?</h2>
     <p>Email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> from your registered email address with the subject "Account Deletion Request". We will complete the deletion within thirty (30) days of a verified request and confirm it to you in writing.</p>
-    <p>You can also delete your account inside the app: Settings → Account → Delete account.</p>
+    <p>You can also delete your account inside the app: Home → My Profile (என் சுயவிவரம்) → Delete account.</p>
     <p><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p>
 `);
 
