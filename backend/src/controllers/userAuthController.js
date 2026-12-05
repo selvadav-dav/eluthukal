@@ -13,7 +13,13 @@ const UserModel = require('../models/userModel');
 const config = require('../config/env');
 const { successResponse, errorResponse } = require('../utils/apiResponse');
 
-const googleClient = OAuth2Client ? new OAuth2Client(process.env.GOOGLE_CLIENT_ID || '') : null;
+// Comma-separated list of accepted OAuth client IDs (the Web client ID that the
+// Flutter app passes as serverClientId; add more if other platforms need it).
+const GOOGLE_CLIENT_IDS = (process.env.GOOGLE_CLIENT_ID || '')
+  .split(',')
+  .map((id) => id.trim())
+  .filter(Boolean);
+const googleClient = OAuth2Client ? new OAuth2Client() : null;
 
 class UserAuthController {
   /**
@@ -103,34 +109,35 @@ class UserAuthController {
    */
   static async googleLogin(req, res, next) {
     try {
-      const { idToken, email, name, photoUrl, googleId } = req.body;
-      let userEmail = (email || '').trim().toLowerCase();
-      let userName = (name || '').trim();
-      let userAvatar = photoUrl || 'assets/images/welcome.png';
+      const { idToken, name, photoUrl } = req.body;
 
-      // 1. Verify idToken with Google if provided
-      if (idToken) {
-        try {
-          if (googleClient) {
-            const ticket = await googleClient.verifyIdToken({
-              idToken,
-              audience: process.env.GOOGLE_CLIENT_ID ? [process.env.GOOGLE_CLIENT_ID] : undefined,
-            });
-            const payload = ticket.getPayload();
-            if (payload) {
-              userEmail = (payload.email || userEmail).toLowerCase();
-              userName = payload.name || userName;
-              userAvatar = payload.picture || userAvatar;
-            }
-          }
-        } catch (tokenErr) {
-          console.warn('Google idToken verification warning (proceeding with profile):', tokenErr.message);
-        }
+      if (!googleClient || GOOGLE_CLIENT_IDS.length === 0) {
+        console.error('Google login is not configured: install google-auth-library and set GOOGLE_CLIENT_ID');
+        return errorResponse(res, 'Google உள்நுழைவு தற்போது கிடைக்கவில்லை. (Google Sign-In is not configured)', null, 503);
       }
 
-      if (!userEmail) {
-        return errorResponse(res, 'Google கணக்கிலிருந்து மின்னஞ்சல் கிடைக்கவில்லை. (Google email not received)', null, 400);
+      if (!idToken) {
+        return errorResponse(res, 'Google token கிடைக்கவில்லை. (Google idToken is required)', null, 400);
       }
+
+      // 1. Verify the idToken with Google. The email comes only from the verified
+      //    token, never from the request body.
+      let payload;
+      try {
+        const ticket = await googleClient.verifyIdToken({ idToken, audience: GOOGLE_CLIENT_IDS });
+        payload = ticket.getPayload();
+      } catch (tokenErr) {
+        console.warn('Google idToken verification failed:', tokenErr.message);
+        return errorResponse(res, 'Google உள்நுழைவு சரிபார்ப்பு தோல்வி. (Invalid Google token)', null, 401);
+      }
+
+      if (!payload || !payload.email || payload.email_verified === false) {
+        return errorResponse(res, 'Google கணக்கிலிருந்து மின்னஞ்சல் கிடைக்கவில்லை. (Google email not verified)', null, 401);
+      }
+
+      const userEmail = payload.email.trim().toLowerCase();
+      const userName = (payload.name || name || '').trim();
+      const userAvatar = payload.picture || photoUrl || 'assets/images/welcome.png';
 
       // 2. Check if user already exists
       let user = await UserModel.findByEmail(userEmail);

@@ -15,8 +15,15 @@ class AuthService extends ChangeNotifier {
   AuthUserModel? _currentUser;
   String? _token;
   bool _isLoading = false;
+  /// Web OAuth client ID (Google Cloud → Clients → "Web – backend").
+  /// Passing it as serverClientId makes Android/iOS return an idToken that the
+  /// backend verifies; it must match GOOGLE_CLIENT_ID in backend/.env.
+  static const String _googleWebClientId =
+      '586174142884-m3a6d580k1m54g4nt1nkp5st492nr8k5.apps.googleusercontent.com';
+
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: ['email', 'profile'],
+    serverClientId: kIsWeb ? null : _googleWebClientId,
   );
 
   AuthUserModel? get currentUser => _currentUser;
@@ -227,9 +234,15 @@ class AuthService extends ChangeNotifier {
 
       final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
       final String? idToken = googleAuth.idToken;
+      if (idToken == null || idToken.isEmpty) {
+        // Backend accepts only a verified Google idToken.
+        _isLoading = false;
+        notifyListeners();
+        return AuthResult.failure('Google உள்நுழைவு சரிபார்ப்பு தோல்வி. மீண்டும் முயற்சிக்கவும்.');
+      }
 
       final Map<String, dynamic> payload = {
-        if (idToken != null && idToken.isNotEmpty) 'idToken': idToken,
+        'idToken': idToken,
         'email': googleUser.email,
         'name': googleUser.displayName ?? '',
         'photoUrl': googleUser.photoUrl ?? 'assets/images/welcome.png',
