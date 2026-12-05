@@ -733,6 +733,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 ),
                               ),
                             ),
+                            const SizedBox(height: 12),
+
+                            // Delete Account (Google Play requirement)
+                            SizedBox(
+                              width: double.infinity,
+                              child: TextButton.icon(
+                                style: TextButton.styleFrom(
+                                  foregroundColor: const Color(0xFFB91C1C),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                  ),
+                                ),
+                                onPressed: _confirmDeleteAccount,
+                                icon: const Icon(
+                                  Icons.delete_forever_rounded,
+                                  size: 20,
+                                ),
+                                label: const Text(
+                                  'கணக்கை நீக்கு (Delete account)',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -745,6 +771,85 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  /// Asks the parent to type DELETE (acts as a simple parental gate),
+  /// then deletes the account on the server and returns to login.
+  Future<void> _confirmDeleteAccount() async {
+    final controller = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+          title: const Text('கணக்கை நிரந்தரமாக நீக்கவா?'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'கணக்கு, கற்றல் முன்னேற்றம், நட்சத்திரங்கள், வினாடி வினா '
+                'முடிவுகள் அனைத்தும் நிரந்தரமாக நீக்கப்படும். இதை மீட்க முடியாது.\n\n'
+                'This permanently deletes the account and all learning data.\n\n'
+                'பெற்றோர் உறுதிப்படுத்த DELETE என தட்டச்சு செய்யவும்:',
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: controller,
+                autofocus: true,
+                textCapitalization: TextCapitalization.characters,
+                decoration: const InputDecoration(
+                  hintText: 'DELETE',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (_) => setDialogState(() {}),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('வேண்டாம்'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFE53E3E),
+                foregroundColor: Colors.white,
+              ),
+              onPressed: controller.text.trim().toUpperCase() == 'DELETE'
+                  ? () => Navigator.pop(ctx, true)
+                  : null,
+              child: const Text('நீக்கு'),
+            ),
+          ],
+        ),
+      ),
+    );
+    controller.dispose();
+    if (confirmed != true || !mounted) return;
+
+    final error = await _authService.deleteAccount();
+    if (!mounted) return;
+    if (error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error)),
+      );
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('கணக்கு நீக்கப்பட்டது (Account deleted)')),
+    );
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) => LoginScreen(
+          authService: _authService,
+          progressService: widget.progressService,
+        ),
+      ),
+      (route) => false,
     );
   }
 

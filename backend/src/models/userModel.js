@@ -174,6 +174,12 @@ class UserModel {
     await pool.query('DELETE FROM user_progress WHERE user_id = ?', [id]);
     await pool.query('DELETE FROM quiz_results WHERE user_id = ?', [id]);
     await pool.query('DELETE FROM user_stars WHERE user_id = ?', [id]);
+    try {
+      // Created lazily by AccessController, so it may not exist yet.
+      await pool.query('DELETE FROM user_access WHERE user_id = ?', [id]);
+    } catch (e) {
+      if (!/does not exist|doesn't exist|no such table/i.test(e.message || '')) throw e;
+    }
     const [result] = await pool.query('DELETE FROM users WHERE id = ?', [id]);
     return result.affectedRows > 0;
   }

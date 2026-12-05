@@ -17,6 +17,7 @@ const apiV1Router = require('./src/routes');
 const { notFoundHandler, globalErrorHandler } = require('./src/middleware/errorMiddleware');
 const { successResponse } = require('./src/utils/apiResponse');
 const logger = require('./src/utils/logger');
+const UserAuthController = require('./src/controllers/userAuthController');
 
 const app = express();
 
@@ -62,72 +63,96 @@ app.get('/', (req, res) => {
   });
 });
 
-// Privacy Policy Endpoint for Google OAuth & Play Store
-app.get('/privacy-policy', (req, res) => {
-  res.send(`<!DOCTYPE html>
-<html lang="ta">
+// ---------------------------------------------------------------------
+// Public legal pages (Google Play: privacy policy, terms, account deletion)
+// Page text lives in src/legal/*.html, generated from the app's
+// frontend/lib/data/terms_content.dart so the web and app always match.
+// ---------------------------------------------------------------------
+const fs = require('fs');
+
+const SUPPORT_EMAIL = 'macvelsoftwaresolution@gmail.com';
+const readLegal = (name) => fs.readFileSync(path.join(__dirname, 'src', 'legal', name), 'utf8');
+const PRIVACY_HTML = readLegal('privacy-policy.html');
+const TERMS_HTML = readLegal('terms.html');
+
+const legalPage = (title, body) => `<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - எழுத்துக்கள் (Eluthukkal)</title>
+  <title>${title} - DEVI TAMIL APP</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #2B2D42; background: #FBF8F3; }
-    h1 { color: #FF9F1C; }
-    h2 { color: #2EC4B6; margin-top: 24px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif; line-height: 1.6; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #2B2D42; background: #FBF8F3; }
+    h1 { color: #FF9F1C; text-align: center; font-size: 1.5em; }
+    h2 { color: #2EC4B6; margin-top: 28px; }
+    h3 { margin: 18px 0 4px; font-size: 1.02em; }
+    p { margin: 6px 0; }
+    .meta { text-align: center; color: #555; }
+    .ta { background: #FFF7EA; border-radius: 12px; padding: 4px 18px 12px; margin: 18px 0; }
     .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    label { display: block; font-weight: 600; margin-top: 14px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px 12px; margin-top: 6px; border: 1px solid #ccc; border-radius: 10px; font-size: 16px; }
+    button { margin-top: 20px; padding: 12px 22px; background: #E53E3E; color: white; border: 0; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .ok { background: #E6FFFA; border: 1px solid #2EC4B6; padding: 14px; border-radius: 10px; }
+    .err { background: #FFEBEB; border: 1px solid #E53E3E; padding: 14px; border-radius: 10px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Privacy Policy — எழுத்துக்கள் (Eluthukkal)</h1>
-    <p><strong>Last updated:</strong> November 2026</p>
-    <p>Welcome to <strong>எழுத்துக்கள் (Eluthukkal)</strong>, a kid-friendly educational application designed to learn the Tamil language.</p>
-    
-    <h2>1. Information We Collect</h2>
-    <p>When you use Google Sign-In, we only collect your basic public profile information:</p>
-    <ul>
-      <li>Full Name (displayed as the child/learner's profile name)</li>
-      <li>Email address (used as unique identifier for account synchronization)</li>
-      <li>Profile photo (optional, used as your profile avatar)</li>
-    </ul>
-
-    <h2>2. How We Use Information</h2>
-    <p>Your information is used strictly to authenticate you, synchronize learning stars, progress, and quizzes across your devices. We do not sell or share personal data with third-party advertisers.</p>
-
-    <h2>3. Data Security & Retention</h2>
-    <p>We use industry-standard encryption and security measures to protect your account information.</p>
-
-    <h2>4. Contact Us</h2>
-    <p>If you have any questions or privacy concerns, please contact our support team at: <strong>selvamalathi36@gmail.com</strong></p>
+${body}
   </div>
 </body>
-</html>`);
+</html>`;
+
+// Privacy Policy Endpoint for Google OAuth & Play Store
+app.get('/privacy-policy', (req, res) => {
+  res.send(legalPage('Privacy Policy', PRIVACY_HTML));
 });
 
 // Terms of Service Endpoint
 app.get('/terms', (req, res) => {
-  res.send(`<!DOCTYPE html>
-<html lang="ta">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms of Service - எழுத்துக்கள் (Eluthukkal)</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #2B2D42; background: #FBF8F3; }
-    h1 { color: #FF9F1C; }
-    .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>Terms of Service — எழுத்துக்கள் (Eluthukkal)</h1>
-    <p>By using the Eluthukkal educational platform, you agree to these terms. This app is designed for educational learning of the Tamil language.</p>
-    <p>For questions, contact: <strong>selvamalathi36@gmail.com</strong></p>
-  </div>
-</body>
-</html>`);
+  res.send(legalPage('Terms & Conditions', TERMS_HTML));
 });
 
+// Account deletion page (Google Play requires a web link; Privacy Policy clause 8.3)
+const deleteAccountForm = (message = '') => legalPage('Delete Account', `
+    <h1>Delete your DEVI TAMIL APP account</h1>
+    <p>Sign in with the email and password of the account you want to delete. This permanently removes the profile, learning progress, quiz results and stars from our servers. <strong>This cannot be undone.</strong></p>
+    <p>For a child's account, this must be done by the parent or guardian who created it.</p>
+    ${message}
+    <form method="POST" action="/delete-account">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Permanently delete my account</button>
+    </form>
+    <h2>Signed in with Google, or can't sign in?</h2>
+    <p>Email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> from your registered email address with the subject "Account Deletion Request". We will complete the deletion within thirty (30) days of a verified request and confirm it to you in writing.</p>
+    <p>You can also delete your account inside the app: Settings → Account → Delete account.</p>
+    <p><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p>
+`);
+
+app.get('/delete-account', (req, res) => {
+  res.send(deleteAccountForm());
+});
+
+app.post('/delete-account', async (req, res, next) => {
+  try {
+    const result = await UserAuthController.deleteByCredentials(req.body.email, req.body.password);
+    if (!result.ok) {
+      return res.status(result.status).send(
+        deleteAccountForm(`<p class="err">${result.message} Please try again.</p>`)
+      );
+    }
+    return res.send(legalPage('Account Deleted', `
+    <h1>Account deleted</h1>
+    <p class="ok">Your DEVI TAMIL APP account and all of its data have been permanently deleted.</p>
+    `));
+  } catch (error) {
+    next(error);
+  }
+});
 // ---------------------------------------------------------------------
 // API Routes (Version 1: /api/v1)
 // ---------------------------------------------------------------------

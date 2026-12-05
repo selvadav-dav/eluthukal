@@ -39,6 +39,18 @@ router.post('/google-login', UserAuthController.googleLogin);
 // Get Currently Authenticated User
 router.get('/me', verifyToken, UserAuthController.me);
 
+// Account deletion (Google Play requirement): in-app with token, or by email + password
+router.delete('/me', verifyToken, UserAuthController.deleteMe);
+router.post(
+  '/delete-account',
+  [
+    body('email').trim().notEmpty().withMessage('Email is required'),
+    body('password').notEmpty().withMessage('Password is required'),
+    validateRequest,
+  ],
+  UserAuthController.deleteWithCredentials
+);
+
 // Content access (scratch code / payment) - unlocked once per user
 router.get('/access', verifyToken, AccessController.status);
 router.post('/access/unlock', verifyToken, AccessController.unlock);

@@ -13,22 +13,22 @@ const String termsMeta =
     'Last Update: 4th December 2026\n'
     'Operator: Macvel Software Solutions Pvt. Ltd, Sivakasi, Tamil Nadu, India';
 
-const String termsTamilNoteTitle = 'குறிப்பு (பெற்றோர் மற்றும் பயனர்களுக்காக)';
+const String termsTamilNoteTitle = 'சுருக்கம் (பெற்றோர் மற்றும் பயனர்களுக்காக)';
 
 const String termsTamilNote =
-    'DEVI TAMIL APP என்பது தமிழ் மொழியைக் கற்றுக்கொள்ள அனைத்து வயதினருக்காகவும் '
-    'உருவாக்கப்பட்ட கல்விச் செயலியாகும். இந்தச் செயலியைப் பயன்படுத்துவதற்குக் '
+    'DEVI TAMIL APP என்பது தமிழ் மொழியைக் கற்றுக்கொள்ள விரும்பும் அனைத்து வயதினருக்கும் '
+    'உருவாக்கப்பட்ட கல்விச் செயலியாகும். இந்தச் செயலியைப் பயன்படுத்துவதற்கு '
     'குறிப்பிட்ட வயது வரம்பு எதுவும் இல்லை.\n\n'
-    '18 வயது அல்லது அதற்கு மேற்பட்டவர்கள் தங்களின் கணக்கைத் தாங்களே உருவாக்கி '
-    'நிர்வகிக்கலாம். 18 வயதிற்குட்பட்ட குழந்தைகளுக்கான கணக்கை அவர்களின் பெற்றோர் '
+    '18 வயது அல்லது அதற்கு மேற்பட்டவர்கள் தங்களது கணக்கைத் தாங்களே உருவாக்கி '
+    'நிர்வகிக்கலாம். 18 வயதுக்குட்பட்ட குழந்தைகளுக்கான கணக்கை அவர்களின் பெற்றோர் '
     'அல்லது சட்டப்பூர்வ பாதுகாவலர் உருவாக்கி நிர்வகிக்க வேண்டும். குழந்தைகளின் '
-    'பயன்பாட்டிற்குத் தேவையான மேற்பார்வையைப் பெற்றோர் அல்லது பாதுகாவலர் வழங்க வேண்டும்.\n\n'
+    'பயன்பாட்டிற்கு பெற்றோர் அல்லது பாதுகாவலர் தேவையான மேற்பார்வையை வழங்க வேண்டும்.\n\n'
     'இந்தச் செயலியில் உள்ள எங்களால் உருவாக்கப்பட்ட பாடங்கள், படங்கள், ஒலிப்பதிவுகள், '
-    'காணொளிகள், வடிவமைப்புகள் மற்றும் பிற உள்ளடக்கங்கள் Macvel Software Solutions '
+    'காணொளிகள், வடிவமைப்புகள் மற்றும் பிற கல்வி உள்ளடக்கங்கள் Macvel Software Solutions '
     'Private Limited அல்லது அதன் உரிமம் வழங்குநர்களுக்குச் சொந்தமானவை. இவை தனிப்பட்ட, '
     'வணிக நோக்கமற்ற கல்விப் பயன்பாட்டிற்காக மட்டுமே வழங்கப்படுகின்றன.\n\n'
     'உங்கள் தகவல்கள் எவ்வாறு சேகரிக்கப்படுகின்றன, பயன்படுத்தப்படுகின்றன மற்றும் '
-    'பாதுகாக்கப்படுகின்றன என்பதை அறிய எங்களின் தனியான Privacy Policy-ஐப் படிக்கவும்.';
+    'பாதுகாக்கப்படுகின்றன என்பதை அறிய எங்களது தனியான Privacy Policy-ஐப் படிக்கவும்.';
 
 class LegalSection {
   final String heading;
@@ -305,7 +305,7 @@ If an account stays inactive for three (3) months, we will write to the account 
 8.3 How to Delete Your Account
 This is the procedure that Clauses 3.4 and 8.2 of the Terms refer to. You can ask for deletion of your account and personal data in any of these ways:
 1. through the "Delete Account" option in the App's Settings;
-2. through the account deletion page at [URL]; or
+2. through the account deletion page at https://eluthukkal-api.macvelsoftware.com/delete-account; or
 3. by emailing macvelsoftwaresolution@gmail.com from your registered email address, with the subject "Account Deletion Request".
 For a child's account, the request must come from the parent or guardian who created it. We may ask you to confirm your identity first. We will complete the deletion within thirty (30) days of a verified request and confirm it to you in writing.
 

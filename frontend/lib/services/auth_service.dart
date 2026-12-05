@@ -310,6 +310,34 @@ class AuthService extends ChangeNotifier {
     }
   }
 
+  /// Permanently delete the signed-in account and its data on the server,
+  /// then clear the local session. Returns null on success, or an error
+  /// message (Tamil) to show the user.
+  Future<String?> deleteAccount() async {
+    final token = _token;
+    if (token == null || token.isEmpty) {
+      return 'உள்நுழைவு காலாவதியானது. மீண்டும் உள்நுழைந்து முயற்சிக்கவும்.';
+    }
+    try {
+      final res = await http.delete(
+        Uri.parse('${ApiConfig.baseUrl}/users/me'),
+        headers: {'Authorization': 'Bearer $token'},
+      ).timeout(const Duration(seconds: 15));
+      // 404 = already gone on the server; treat as deleted.
+      if (res.statusCode == 200 || res.statusCode == 404) {
+        await logout();
+        return null;
+      }
+      if (res.statusCode == 401) {
+        return 'உள்நுழைவு காலாவதியானது. மீண்டும் உள்நுழைந்து முயற்சிக்கவும்.';
+      }
+      return 'கணக்கை நீக்க முடியவில்லை. பிறகு முயற்சிக்கவும்.';
+    } catch (e) {
+      debugPrint('Delete account error: $e');
+      return 'சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.';
+    }
+  }
+
   /// Logout and clear storage
   Future<void> logout() async {
     try {

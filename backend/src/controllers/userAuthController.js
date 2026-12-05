@@ -275,6 +275,50 @@ class UserAuthController {
   }
 
   /**
+   * Delete the signed-in user's account and all of their data.
+   * Required by Google Play (in-app account deletion).
+   */
+  static async deleteMe(req, res, next) {
+    try {
+      const deleted = await UserModel.deleteUser(req.user.id);
+      if (!deleted) {
+        return errorResponse(res, 'பயனர் விவரம் கிடைக்கவில்லை (User not found)', null, 404);
+      }
+      return successResponse(res, 'கணக்கு நீக்கப்பட்டது (Account deleted)', null);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  /**
+   * Verify email + password and delete that account. Shared by the
+   * API route and the public /delete-account web page.
+   * Returns { ok: true } or { ok: false, status, message }.
+   */
+  static async deleteByCredentials(email, password) {
+    const credential = (email || '').trim();
+    if (!credential || !password) {
+      return { ok: false, status: 400, message: 'Email and password are required.' };
+    }
+    const user = await UserModel.findByEmail(credential);
+    if (!user || !user.password_hash || !(await bcrypt.compare(password, user.password_hash))) {
+      return { ok: false, status: 401, message: 'Invalid email or password.' };
+    }
+    await UserModel.deleteUser(user.id);
+    return { ok: true };
+  }
+
+  static async deleteWithCredentials(req, res, next) {
+    try {
+      const result = await UserAuthController.deleteByCredentials(req.body.email, req.body.password);
+      if (!result.ok) return errorResponse(res, result.message, null, result.status);
+      return successResponse(res, 'கணக்கு நீக்கப்பட்டது (Account deleted)', null);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  /**
    * Legacy Register or Initialize Child Profile (Guest session support)
    */
   static async registerOrInit(req, res, next) {
