@@ -1,5 +1,5 @@
 import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode;
 import 'cloudinary_media.dart';
 
 class ApiConfig {
@@ -7,10 +7,18 @@ class ApiConfig {
   static String? customServerUrl;
   static String? _discoveredBaseUrl;
 
-  /// Defaults to the local backend on this PC (port 5001).
-  /// To use the live server instead:
-  ///   flutter run --dart-define=API_BASE_URL=https://eluthukkal-api.macvelsoftware.com/api/v1
-  static const String _envBaseUrl = String.fromEnvironment('API_BASE_URL');
+  static const String productionBaseUrl =
+      'https://eluthukkal-api.macvelsoftware.com/api/v1';
+
+  /// Release builds (Play Store AAB, including Android Studio's
+  /// "Generate Signed Bundle") always default to the live server.
+  /// Debug builds default to the local backend on this PC (port 5001).
+  /// Either can be overridden with:
+  ///   flutter run --dart-define=API_BASE_URL=https://...
+  static const String _dartDefineBaseUrl = String.fromEnvironment('API_BASE_URL');
+  static const String _envBaseUrl = _dartDefineBaseUrl != ''
+      ? _dartDefineBaseUrl
+      : (kReleaseMode ? productionBaseUrl : '');
 
   static String get _localBaseUrl => (!kIsWeb && Platform.isAndroid)
       ? 'http://10.0.2.2:5001/api/v1'
