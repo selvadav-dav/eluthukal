@@ -7,7 +7,6 @@ import '../models/user_profile_model.dart';
 import '../models/user_progress_model.dart';
 import 'api_config.dart';
 import 'audio_service.dart';
-import 'tamil_transliteration_service.dart';
 import 'writing_practice_repository.dart';
 
 class ProgressService extends ChangeNotifier {
@@ -292,8 +291,8 @@ class ProgressService extends ChangeNotifier {
     required int avatarIndex,
     int? age,
   }) async {
-    // Automatically transliterate English input to beautiful Tamil script
-    final tamilName = TamilTransliterationService.toTamil(name.trim().isNotEmpty ? name.trim() : 'குட்டி');
+    // Keep the name exactly as the user typed it (no Tamil transliteration)
+    final tamilName = name.trim().isNotEmpty ? name.trim() : 'குட்டி';
     if (age != null) {
       _childAge = age;
     }

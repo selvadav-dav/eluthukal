@@ -5,7 +5,6 @@ import '../../models/user_profile_model.dart';
 import '../../services/auth_service.dart';
 import '../../services/language_service.dart';
 import '../../services/progress_service.dart';
-import '../../services/tamil_transliteration_service.dart';
 import '../../services/writing_practice_repository.dart';
 import '../auth/login_screen.dart';
 import '../writing/writing_history_screen.dart';
@@ -105,9 +104,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final nameController = TextEditingController(text: _profile.name);
     int selectedAge = _profile.age;
     String selectedAvatar = _profile.avatarAsset;
-    String liveTamilPreview = TamilTransliterationService.toTamil(
-      _profile.name,
-    );
 
     showModalBottomSheet(
       context: context,
@@ -260,12 +256,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
-                      onChanged: (val) {
-                        setModalState(() {
-                          liveTamilPreview =
-                              TamilTransliterationService.toTamil(val);
-                        });
-                      },
                       decoration: InputDecoration(
                         hintText: 'எ.கா: selva அல்லது செல்வா',
                         filled: true,
@@ -282,43 +272,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                     ),
-                    if (liveTamilPreview.isNotEmpty) ...[
-                      const SizedBox(height: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFF4E5),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: const Color(0xFFFF9F1C)
-                                .withValues(alpha: 0.3),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Text(
-                              'தமிழ் வடிவம்: ',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Color(0xFF78350F),
-                              ),
-                            ),
-                            Text(
-                              liveTamilPreview,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w900,
-                                color: Color(0xFFB45309),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
                     const SizedBox(height: 20),
 
                     // Child's Age
@@ -378,9 +331,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         onPressed: () async {
                           final rawName = nameController.text.trim();
                           final convertedName =
-                              TamilTransliterationService.toTamil(
-                                rawName.isNotEmpty ? rawName : 'குட்டி',
-                              );
+                              rawName.isNotEmpty ? rawName : 'குட்டி';
 
                           final updated = _profile.copyWith(
                             name: convertedName,

@@ -64,7 +64,7 @@ void main() {
 
   group('Settings Screen and Profile Screen Widget Tests', () {
     testWidgets(
-      'SettingsScreen displays character avatars, transliterates name and saves',
+      'SettingsScreen displays character avatars and saves name as typed',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(800, 1400);
         tester.view.devicePixelRatio = 1.0;
@@ -93,20 +93,20 @@ void main() {
         await tester.enterText(textFieldFinder, 'selva');
         await tester.pump();
 
-        // Check live Tamil transliteration preview
-        expect(find.text('செல்வா'), findsWidgets);
+        // No Tamil transliteration preview
+        expect(find.text('செல்வா'), findsNothing);
 
         // Tap Save
         await tester.tap(find.text('சேமி'));
         await tester.pump(const Duration(milliseconds: 300));
 
-        // Verify saved name in progress service
-        expect(progressService.childName, 'செல்வா');
+        // Verify the name is saved exactly as typed (English)
+        expect(progressService.childName, 'selva');
       },
     );
 
     testWidgets(
-      'ProfileScreen renders child Tamil name, avatar, and statistics',
+      'ProfileScreen renders child name, avatar, and statistics',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(800, 1400);
         tester.view.devicePixelRatio = 1.0;
@@ -125,8 +125,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
         await tester.pump(const Duration(milliseconds: 300));
 
-        // Verify Tamil name 'செல்வா' is displayed
-        expect(find.text('செல்வா'), findsOneWidget);
+        // Verify the English name is displayed as typed
+        expect(find.text('selva'), findsOneWidget);
         expect(find.text('வயது: 6'), findsOneWidget);
         expect(find.text('சுயவிவரத்தைத் திருத்து'), findsOneWidget);
         expect(find.text('கற்றல் முன்னேற்றம்'), findsOneWidget);

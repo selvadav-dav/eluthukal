@@ -30,14 +30,18 @@ class _TermsAcceptanceScreenState extends State<TermsAcceptanceScreen> {
           title: 'Terms & Conditions',
           header: termsTitle,
           meta: termsMeta,
-          showTamilNote: true,
+          tamilNoteTitle: termsTamilNoteTitle,
+          tamilNote: termsTamilNote,
           sections: termsSections,
         );
 
   late final TapGestureRecognizer _privacyTap = TapGestureRecognizer()
     ..onTap = () => _openDocument(
           title: 'Privacy Policy',
-          header: 'DEVI TAMIL APP\nPRIVACY POLICY',
+          header: privacyTitle,
+          meta: privacyMeta,
+          tamilNoteTitle: privacyTamilNoteTitle,
+          tamilNote: privacyTamilNote,
           sections: privacySections,
         );
 
@@ -62,7 +66,8 @@ class _TermsAcceptanceScreenState extends State<TermsAcceptanceScreen> {
     required String title,
     required String header,
     String? meta,
-    bool showTamilNote = false,
+    String? tamilNoteTitle,
+    String? tamilNote,
     required List<LegalSection> sections,
   }) {
     Navigator.of(context).push(
@@ -72,8 +77,8 @@ class _TermsAcceptanceScreenState extends State<TermsAcceptanceScreen> {
           title: title,
           header: header,
           meta: meta,
-          tamilNoteTitle: showTamilNote ? termsTamilNoteTitle : null,
-          tamilNote: showTamilNote ? termsTamilNote : null,
+          tamilNoteTitle: tamilNoteTitle,
+          tamilNote: tamilNote,
           sections: sections,
         ),
       ),

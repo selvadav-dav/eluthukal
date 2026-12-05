@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../models/avatar_model.dart';
 import '../../services/auth_service.dart';
 import '../../services/progress_service.dart';
-import '../../services/tamil_transliteration_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/bouncy_button.dart';
@@ -28,7 +27,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   late TextEditingController _nameController;
   final AuthService _authService = AuthService();
-  String _liveTamilPreview = '';
 
   @override
   void initState() {
@@ -36,9 +34,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _authService.loadSession();
     _nameController = TextEditingController(
       text: widget.progressService.childName,
-    );
-    _liveTamilPreview = TamilTransliterationService.toTamil(
-      widget.progressService.childName,
     );
   }
 
@@ -55,13 +50,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         name: text,
         avatarIndex: widget.progressService.avatarIndex,
       );
-      final converted = TamilTransliterationService.toTamil(text);
-      setState(() {
-        _liveTamilPreview = converted;
-      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('சுயவிவரம் ($converted) சேமிக்கப்பட்டது!'),
+          content: Text('சுயவிவரம் ($text) சேமிக்கப்பட்டது!'),
           backgroundColor: AppColors.mintGreen,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
@@ -208,7 +199,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                           const SizedBox(height: 18),
 
-                          // Name TextField (with live Tamil transliteration)
+                          // Name TextField
                           Row(
                             children: [
                               Expanded(
@@ -217,14 +208,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   style: AppTextStyles.bodyTextBold.copyWith(
                                     fontSize: 18,
                                   ),
-                                  onChanged: (val) {
-                                    setState(() {
-                                      _liveTamilPreview =
-                                          TamilTransliterationService.toTamil(
-                                            val,
-                                          );
-                                    });
-                                  },
                                   decoration: InputDecoration(
                                     labelText: 'குழந்தையின் பெயர் (எ.கா: selva / செல்வா)',
                                     labelStyle: const TextStyle(
@@ -280,45 +263,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ],
                           ),
 
-                          // Live Tamil name preview tag
-                          if (_liveTamilPreview.isNotEmpty) ...[
-                            const SizedBox(height: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFFFF4E5),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: AppColors.primary.withValues(
-                                    alpha: 0.25,
-                                  ),
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Text(
-                                    'தமிழ் வடிவம்: ',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Color(0xFF78350F),
-                                    ),
-                                  ),
-                                  Text(
-                                    _liveTamilPreview,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w900,
-                                      color: Color(0xFFB45309),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
                           const SizedBox(height: 16),
 
                           // Action buttons: View Profile & Writing Records
@@ -364,8 +308,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       if (mounted) {
                                         setState(() {
                                           _nameController.text =
-                                              progress.childName;
-                                          _liveTamilPreview =
                                               progress.childName;
                                         });
                                       }
@@ -622,7 +564,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     progress.resetProgress();
                                     setState(() {
                                       _nameController.text = 'குட்டி';
-                                      _liveTamilPreview = 'குட்டி';
                                     });
                                     Navigator.pop(ctx);
                                   },
