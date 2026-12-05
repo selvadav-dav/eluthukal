@@ -4,7 +4,9 @@
 /// users who accepted an older version will be asked to accept again.
 library;
 
-const String termsVersion = '2026-12-04';
+// 2026-12-05: acceptance now includes the 18+/parent-guardian confirmation,
+// so existing users are asked to accept again.
+const String termsVersion = '2026-12-05';
 
 const String termsTitle = 'DEVI TAMIL APP\nTERMS & CONDITIONS OF SERVICES';
 

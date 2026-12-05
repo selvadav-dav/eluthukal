@@ -8,6 +8,7 @@ import '../../services/progress_service.dart';
 import '../../services/writing_practice_repository.dart';
 import '../auth/login_screen.dart';
 import '../writing/writing_history_screen.dart';
+import '../../widgets/delete_account_dialog.dart';
 
 class ProfileScreen extends StatefulWidget {
   final ProgressService? progressService;
@@ -674,6 +675,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           fontWeight: FontWeight.w800,
                         ),
                       ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // Delete Account (Google Play requirement)
+                  DeleteAccountButton(
+                    onPressed: () => showDeleteAccountFlow(
+                      context,
+                      authService: _authService,
+                      progressService:
+                          widget.progressService ?? ProgressService(),
                     ),
                   ),
                   const SizedBox(height: 20),

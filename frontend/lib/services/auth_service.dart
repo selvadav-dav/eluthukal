@@ -314,6 +314,7 @@ class AuthService extends ChangeNotifier {
   /// then clear the local session. Returns null on success, or an error
   /// message (Tamil) to show the user.
   Future<String?> deleteAccount() async {
+    if (_token == null) await loadSession();
     final token = _token;
     if (token == null || token.isEmpty) {
       return 'உள்நுழைவு காலாவதியானது. மீண்டும் உள்நுழைந்து முயற்சிக்கவும்.';

@@ -209,7 +209,9 @@ class _TermsAcceptanceScreenState extends State<TermsAcceptanceScreen> {
                               _checkboxRow(
                                 value: _acceptTerms,
                                 onChanged: (v) => setState(() => _acceptTerms = v),
-                                prefix: 'I accept the ',
+                                // Age / parental confirmation (Terms 2.2-2.3, Privacy Policy 5.2)
+                                prefix: 'I am 18 or older, or the parent/legal '
+                                    'guardian of the learner, and I accept the ',
                                 linkText: 'Terms and Conditions',
                                 linkTap: _termsTap,
                               ),

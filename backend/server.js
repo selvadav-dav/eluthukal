@@ -127,6 +127,9 @@ const deleteAccountForm = (message = '') => legalPage('Delete Account', `
       <input id="password" name="password" type="password" autocomplete="current-password" required>
       <button type="submit">Permanently delete my account</button>
     </form>
+    <h2>What is deleted and what we keep</h2>
+    <p><strong>Deleted immediately:</strong> your profile (name, email, phone number, age), learning progress, quiz results, stars and content-access records.</p>
+    <p><strong>Kept only where the law requires:</strong> limited records such as transaction records for tax and accounting, and security logs, for the period the law requires (Privacy Policy clause 8.4). Copies in our backups are overwritten within thirty (30) days.</p>
     <h2>Signed in with Google, or can't sign in?</h2>
     <p>Email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> from your registered email address with the subject "Account Deletion Request". We will complete the deletion within thirty (30) days of a verified request and confirm it to you in writing.</p>
     <p>You can also delete your account inside the app: Settings → Account → Delete account.</p>
