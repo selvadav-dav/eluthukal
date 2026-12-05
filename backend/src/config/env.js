@@ -16,6 +16,7 @@ const config = {
     password: process.env.DB_PASSWORD || process.env.DB_PSSWORD || 'root',
     name: process.env.DB_NAME || process.env.DB_DATABASE || 'eluthukal',
     connectionLimit: parseInt(process.env.DB_CONNECTION_LIMIT, 10) || 10,
+    ssl: ['true', '1', 'require'].includes(String(process.env.DB_SSL || '').toLowerCase()),
   },
   jwt: {
     secret: process.env.JWT_SECRET || 'agaram_super_secret_jwt_key_2026_educational_tamil_platform',

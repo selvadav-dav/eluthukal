@@ -18,6 +18,7 @@ if (isPostgres) {
     password: config.db.password,
     database: config.db.name,
     max: config.db.connectionLimit,
+    ssl: config.db.ssl ? { rejectUnauthorized: false } : false,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 5001,
   });
