@@ -323,11 +323,11 @@ class _GamesScreenState extends State<GamesScreen> {
     final ourGridGames = [
       // Game 1: தமிழ் எழுத்து மிட்டாய் (Tamil Letter Candy)
       _GameTileModel(
-        id: 'candy_crush',
+        id: 'letter_candy',
         titleTa: 'எழுத்து மிட்டாய்',
         titleEn: 'Letter Candy',
         icon: Icons.grid_view_rounded,
-        imagePath: 'assets/Gif/candy crush game.gif',
+        imagePath: 'assets/Gif/letter candy game.gif',
         gradientColors: const [Color(0xFF9C27B0), Color(0xFF6A1B9A)],
         onTap: () {
           Navigator.push(

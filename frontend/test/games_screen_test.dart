@@ -60,7 +60,7 @@ void main() {
         .toList();
 
     expect(assetNames.contains('assets/images/play.gif'), isTrue);
-    expect(assetNames.contains('assets/Gif/candy crush game.gif'), isTrue);
+    expect(assetNames.contains('assets/Gif/letter candy game.gif'), isTrue);
     expect(assetNames.contains('assets/Gif/agaram run game.gif'), isTrue);
     expect(assetNames.contains('assets/Gif/car game.gif'), isTrue);
     expect(assetNames.contains('assets/Gif/fish game.gif'), isTrue);

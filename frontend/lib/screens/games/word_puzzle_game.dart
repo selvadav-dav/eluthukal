@@ -777,7 +777,7 @@ class _WordPuzzleGameState extends State<WordPuzzleGame>
   }
 
   // -------------------------------------------------------------
-  // LARGE CANDY CRUSH-STYLE LETTER GRID BOARD
+  // LARGE MATCH-3 STYLE LETTER GRID BOARD
   // -------------------------------------------------------------
   Widget _buildCandyGridBoard(BoxConstraints constraints) {
     return Container(

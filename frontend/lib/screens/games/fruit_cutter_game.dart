@@ -454,7 +454,7 @@ class _FruitCutterGameState extends State<FruitCutterGame>
                   onPanEnd: _onPanEnd,
                   child: CustomPaint(
                     size: _canvasSize,
-                    painter: _FruitNinjaScenePainter(
+                    painter: _FruitCutterScenePainter(
                       activeFruits: _activeFruits,
                       juiceDrops: _juiceDrops,
                       splatDecals: _splatDecals,
@@ -1049,14 +1049,14 @@ class _WoodBoardBackgroundPainter extends CustomPainter {
 // --------------------------------------------------------------------------
 // MAIN SCENE PAINTER
 // --------------------------------------------------------------------------
-class _FruitNinjaScenePainter extends CustomPainter {
+class _FruitCutterScenePainter extends CustomPainter {
   final List<ActiveFruit> activeFruits;
   final List<JuiceDrop> juiceDrops;
   final List<JuiceSplatDecal> splatDecals;
   final List<LetterRevealPop> letterPops;
   final List<BladePoint> bladePoints;
 
-  _FruitNinjaScenePainter({
+  _FruitCutterScenePainter({
     required this.activeFruits,
     required this.juiceDrops,
     required this.splatDecals,
@@ -1811,5 +1811,5 @@ class _FruitNinjaScenePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _FruitNinjaScenePainter oldDelegate) => true;
+  bool shouldRepaint(covariant _FruitCutterScenePainter oldDelegate) => true;
 }

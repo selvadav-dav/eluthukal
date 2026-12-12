@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Represents a single tile on the Candy Crush-style letter board
+/// Represents a single tile on the match-3 style letter board
 class WordPuzzleTile {
   final int id;
   final String component;
