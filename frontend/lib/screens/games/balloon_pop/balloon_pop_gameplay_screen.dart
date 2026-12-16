@@ -878,12 +878,21 @@ class _BalloonPopGameplayScreenState extends State<BalloonPopGameplayScreen>
                 ],
               ),
               alignment: Alignment.center,
-              child: Text(
-                _currentTargetLetter,
-                style: GoogleFonts.catamaran(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
+              // Wide compound letters (e.g. லௌ, கௌ) shrink to fit the circle
+              // instead of being clipped.
+              padding: const EdgeInsets.all(8),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  _currentTargetLetter,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: GoogleFonts.catamaran(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    height: 1.1,
+                  ),
                 ),
               ),
             ),
@@ -905,6 +914,8 @@ class _BalloonPopGameplayScreenState extends State<BalloonPopGameplayScreen>
                   ),
                   Text(
                     "'$_currentTargetLetter' பலூனை உடைக்கவும்! 🎈",
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.catamaran(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,

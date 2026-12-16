@@ -8,6 +8,7 @@ import '../models/handwriting_ml_model.dart';
 import '../models/letter_stroke_model.dart';
 import '../models/writing_practice_model.dart';
 import '../services/audio_service.dart';
+import '../services/language_service.dart';
 import '../services/tamil_handwriting_recognition_service.dart';
 import '../services/writing_boundary_validator.dart';
 import '../services/writing_engine.dart';
@@ -171,9 +172,36 @@ class WritingCanvasState extends State<WritingCanvas> with TickerProviderStateMi
         _isDemoActive = true;
       });
     }
-    final totalDuration = Duration(milliseconds: math.max(2400, 1800 * letterData.strokes.length));
-    _demoController?.duration = totalDuration;
+    _demoController?.duration = _demoDurationFor(letterData);
     _demoController?.forward(from: 0.0);
+  }
+
+  /// Guide pen speed, in canvas widths per second. The demo duration comes from
+  /// the letter's total path length, so every letter is drawn at the SAME speed
+  /// (previously it was 1.8s per stroke, which made many-stroke letters like ண்
+  /// crawl for 16s while long single-stroke letters like இ raced).
+  static const double _demoSpeedWidthsPerSecond = 0.68;
+
+  Duration _demoDurationFor(TamilWritingLetter letterData) {
+    final size = (_canvasSize.width > 0 && _canvasSize.height > 0)
+        ? _canvasSize
+        : const Size(340, 300);
+    double pathPx = 0;
+    for (final s in letterData.strokes) {
+      if (s.isDot || s.pathPoints.length < 2) {
+        pathPx += size.width * 0.06; // a dot gets a short, fixed beat
+        continue;
+      }
+      final pts = s.pathPoints
+          .map((p) => WritingEngine.toCanvas(p, size, letterData.letter))
+          .toList();
+      for (int i = 0; i < pts.length - 1; i++) {
+        pathPx += (pts[i + 1] - pts[i]).distance;
+      }
+    }
+    final seconds = pathPx / (size.width * _demoSpeedWidthsPerSecond);
+    final ms = (seconds * 1000).round().clamp(1200, 6000);
+    return Duration(milliseconds: ms);
   }
 
   void _stopDemo() {
@@ -301,7 +329,12 @@ class WritingCanvasState extends State<WritingCanvas> with TickerProviderStateMi
     }
     // Learn Mode: Touch MUST be on the active stroke! If touching elsewhere, ignore!
     if (widget.mode == WritingCanvasMode.learn && !_isPointNearActiveStroke(localPos)) {
-      _showHint('பச்சை வட்டத்திலிருந்து தொடங்குங்கள்!');
+      _showHint(
+        LanguageService.instance.tr(
+          'பச்சை வட்டத்திலிருந்து தொடங்குங்கள்!',
+          'Start from the green circle!',
+        ),
+      );
       return;
     }
     _lastCollectedCheckpoints = 0;
@@ -448,7 +481,7 @@ class WritingCanvasState extends State<WritingCanvas> with TickerProviderStateMi
     if (silent) return;
 
     _failedAttempts++;
-    _showHint(attempt.hint);
+    _showHint(LanguageService.instance.tr(attempt.hint, attempt.hintEn));
     try {
       AudioService.instance.playTamilAudio(attempt.hint);
     } catch (_) {}
@@ -717,7 +750,9 @@ class WritingCanvasState extends State<WritingCanvas> with TickerProviderStateMi
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                _isDemoActive ? 'காட்டுகிறது...' : 'வழிகாட்டல் ▶',
+                                _isDemoActive
+                                    ? LanguageService.instance.tr('காட்டுகிறது...', 'Showing...')
+                                    : LanguageService.instance.tr('வழிகாட்டல் ▶', 'Guide ▶'),
                                 style: TextStyle(
                                   fontFamily: 'Catamaran',
                                   fontSize: 12,

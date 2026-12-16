@@ -3,6 +3,7 @@
  */
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { markActive } = require('../services/inactiveUserService');
 let OAuth2Client;
 try {
   ({ OAuth2Client } = require('google-auth-library'));
@@ -67,6 +68,7 @@ class UserAuthController {
       });
 
       // Generate JWT
+      markActive(user.id);
       const token = jwt.sign(
         {
           id: user.id,
@@ -154,6 +156,7 @@ class UserAuthController {
       }
 
       // 3. Generate JWT
+      markActive(user.id);
       const token = jwt.sign(
         {
           id: user.id,
@@ -216,6 +219,7 @@ class UserAuthController {
       }
 
       // Generate JWT
+      markActive(user.id);
       const token = jwt.sign(
         {
           id: user.id,

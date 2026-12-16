@@ -6,7 +6,9 @@ library;
 
 // 2026-12-05: acceptance now includes the 18+/parent-guardian confirmation,
 // so existing users are asked to accept again.
-const String termsVersion = '2026-12-05';
+// 2026-12-12: Privacy Policy 8.2 - accounts unused for 6 months are erased
+// automatically, without notice.
+const String termsVersion = '2026-12-12';
 
 const String termsTitle = 'DEVI TAMIL APP\nTERMS & CONDITIONS OF SERVICES';
 
@@ -155,7 +157,7 @@ const String privacyTitle = 'DEVI TAMIL APP\nPRIVACY POLICY';
 
 const String privacyMeta =
     'Effective Date: 4th December 2026\n'
-    'Last Update: 4th December 2026\n'
+    'Last Update: 12th December 2026\n'
     'Operator: Macvel Software Solutions Private Limited, Sivakasi, Tamil Nadu, India';
 
 const String privacyTamilNoteTitle = 'சுருக்கம் (பெற்றோர் மற்றும் பயனர்களுக்காக)';
@@ -178,10 +180,11 @@ const String privacyTamilNote =
 const List<LegalSection> privacySections = [
   LegalSection('1. Binding Agreement, Scope & Acceptance', '''
 1.1 About this Policy
-This Privacy Policy ("Policy") tells you what personal data Macvel Software Solutions Private Limited ("Company", "we", "us" or "our") collects when you use the DEVI TAMIL APP, why we collect it, who gets to see it, how long we keep it, and what you can do about it. It covers the mobile application (Android and iOS versions), the website, the web platform and the related educational services (collectively, the "App").
+This Privacy Policy ("Policy") tells you what personal data Macvel Software Solutions Private Limited ("Company", "we", "us" or "our") collects when you use the DEVI TAMIL APP, why we collect it, who gets to see it, how long we keep it, and what you can do about it. It covers the mobile application (Android versions), the website, the web platform and the related educational services (collectively, the "App").
 
 1.2 Terms and this Policy
 This Policy is part of the DEVI TAMIL APP Terms & Conditions of Services ("Terms") and must be read along with them. A word defined in the Terms has the same meaning here. If the two documents say different things about how personal data is handled, this Policy applies on that point.
+Before proceeding with login or registration, users will be presented with a consent screen containing separate links to this Privacy Policy and the Terms & Conditions. Users can read these documents by accessing the respective links displayed on that consent screen before providing their consent. These documents are made available to users at this stage of the login or registration process.
 
 1.3 Your Acceptance and Consent
 By registering for or using the App, you confirm that you have read this Policy. Where the law needs your consent, we ask for it separately and in plain words, and you give it by a clear action such as ticking a box. We do not make your consent to unnecessary data collection a condition for using the App. If you do not agree with this Policy, please stop using the App and ask us to delete your account under Clause 8.
@@ -208,7 +211,7 @@ We collect what the App needs in order to work and to help you learn, and not mo
 Your name or display name, email address or mobile number, login credentials (a password is stored only in encrypted form), preferred language, and whether the account is an adult account or a parent-managed child account.
 
 3.2 Child Learner Information
-For a child's account, the parent or guardian gives us the child's first name or nickname and age group or year of birth. We do not ask for a child's home address, school name, photograph or location.
+For a child's account, the parent or guardian gives us the child's first name or nickname and age group or year of birth. We do not collect the child's full date of birth (DOB) or exact age unless it becomes necessary for a specific purpose and is communicated to the parent or guardian. We do not ask for a child's home address, school name, photograph or location.
 
 3.3 Learning Activity
 Which lessons you opened, which letters, words and exercises you completed, your scores, your current level, and the time spent on each lesson. We use this to save your place and to make the next lesson fit you.
@@ -220,13 +223,14 @@ Device model, operating system and version, App version, language settings, IP a
 Questions, feedback and complaints you send us, and what we reply.
 
 3.6 Payment Records
-If the App has paid features, the payment is handled by a payment provider or by Google Play Store. We receive the plan you bought, the amount and the transaction reference. We never see or store your card number, UPI PIN or net-banking password.
+At present, the App does not offer any in-app payment facility or paid subscription option. Accordingly, we do not collect or process payment details through the App. If paid features or payment facilities are introduced in the future, this Policy will be updated to explain how payment information is collected and processed, including the role of any payment provider or platform.
 
 3.7 What We Do Not Collect
-The App does not collect your precise location, contacts, call logs, messages, photographs, biometric data or health data. The microphone is switched on only when you choose a speaking or pronunciation feature, and only while you are using it. Any audio is used for that feature alone, and we need your separate consent to use it for anything else.
+The App does not collect your precise location, contacts, call logs, messages, biometric data or health data. However, if you sign in using Google Sign-In, we may receive and store the URL of your Google profile photograph, where it is made available through your Google account permissions. This URL may be used to display your profile avatar within the App. We do not independently collect photographs from your device or access your photo gallery.
+The microphone is switched on only when you choose a speaking or pronunciation feature, and only while you are using it. Any audio is used for that feature alone, and we need your separate consent to use it for anything else.
 
 3.8 Data from Other Sources
-A parent or guardian who opens an account for a child gives us the child's details. If you sign in with a third-party account, we receive only the basic profile details that you allow that provider to share.'''),
+A parent or guardian who opens an account for a child gives us the child's details. If you sign in with a third-party account, we receive only the basic profile details that you allow that provider to share. Where you use Google Sign-In, this may include your name, email address and Google profile photograph URL, depending on the permissions granted. The profile photograph URL may be stored and displayed as your account avatar. We do not access your Google account password.'''),
   LegalSection('4. Why We Use Your Personal Data', '''
 4.1 Purposes
 We use personal data only for the following purposes:
@@ -302,14 +306,13 @@ If you use the App from outside India, you understand that your personal data wi
 We keep personal data only for as long as we need it for the purposes in this Policy, or for as long as the law requires. Once that period is over, we erase the data or anonymise it so that it can no longer be linked to you.
 
 8.2 Inactive Accounts
-If an account stays inactive for three (3) months, we will write to the account holder before erasing it. If we get no response, the account and its personal data will be erased, except what the law requires us to keep.
+If an account is not used for six (6) months, the account and its personal data, including learning progress, quiz results and stars, will be erased automatically, without prior notice, except what the law requires us to keep.
 
 8.3 How to Delete Your Account
 This is the procedure that Clauses 3.4 and 8.2 of the Terms refer to. You can ask for deletion of your account and personal data in any of these ways:
 1. through the "Delete Account" option in the App's Settings;
-2. through the account deletion page at https://eluthukkal-api.macvelsoftware.com/delete-account; or
-3. by emailing macvelsoftwaresolution@gmail.com from your registered email address, with the subject "Account Deletion Request".
-For a child's account, the request must come from the parent or guardian who created it. We may ask you to confirm your identity first. We will complete the deletion within thirty (30) days of a verified request and confirm it to you in writing.
+2. through the account deletion page at https://eluthukkal-api.macvelsoftware.com/delete-account.
+For a child's account, the request must come from the parent or guardian who created it. We may ask you to confirm your identity first. We will complete the deletion within thirty (30) days of a verified request and confirm it to you in writing. Where an account is deleted through the App, we will display an appropriate confirmation message to the user.
 
 8.4 What We May Keep After Deletion
 We may keep limited information where the law requires or allows it, such as transaction records needed for tax and accounting, records needed to deal with a dispute or legal proceeding that is already pending, and security and access logs for the period required by law. We use such information for that purpose only.
@@ -321,7 +324,8 @@ Copies held in our secure backups are overwritten in the normal backup cycle, wi
 
 9.2 No system can be made completely safe. You are responsible for keeping your login details confidential, as Clause 3.2 of the Terms says, and for telling us at once if you suspect that someone has got into your account.
 
-9.3 If there is a personal data breach, we will inform the Data Protection Board of India and each affected person as the DPDP Law requires. Our notice will say what happened, what the likely effect is, what we have done about it and what you can do to protect yourself. For a child, the notice goes to the parent or guardian. We will also report cyber security incidents to CERT-In within the time its directions require, and we keep the logs the directions ask for.'''),
+9.3 If there is a personal data breach, we will inform the Data Protection Board of India and each affected person as the DPDP Law requires. Our notice will say what happened, what the likely effect is, what we have done about it and what you can do to protect yourself. For a child, the notice goes to the parent or guardian.
+If you become aware of any suspected unauthorised access, disclosure, loss or misuse of your personal data, please inform us using the grievance contact details provided in Clause 14. We will acknowledge your complaint and take reasonable steps to investigate and address the reported issue, aiming to resolve it within fifteen (15) days of receiving the complaint. We will also report cyber security incidents to CERT-In within the time its directions require, and we keep the logs the directions ask for.'''),
   LegalSection('10. Your Rights', '''
 10.1 Rights Under Indian Law
 Subject to the DPDP Law, you have the right to:

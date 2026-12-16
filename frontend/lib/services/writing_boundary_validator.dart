@@ -45,6 +45,28 @@ class StrokeAttemptResult {
         return 'எல்லா நட்சத்திரங்களையும் தொட்டு முழுமையாக எழுதவும் ⭐';
     }
   }
+
+  /// English version of [hint], shown on screen when the app language is English.
+  String get hintEn {
+    switch (status) {
+      case StrokeAttemptStatus.correct:
+        return 'Great job!';
+      case StrokeAttemptStatus.tooShort:
+        return 'Trace the whole line without lifting your finger';
+      case StrokeAttemptStatus.wrongStart:
+        return 'Start from the green circle';
+      case StrokeAttemptStatus.wrongDirection:
+        return 'Wrong direction! Start at green and end at red';
+      case StrokeAttemptStatus.offPath:
+        return 'Stay on the letter\'s line';
+      case StrokeAttemptStatus.incomplete:
+        return 'Trace all the way to the red dot';
+      case StrokeAttemptStatus.missedDot:
+        return 'Tap the dot on the green circle';
+      case StrokeAttemptStatus.skippedCheckpoints:
+        return 'Touch all the stars and finish the line ⭐';
+    }
+  }
 }
 
 /// Service responsible for validating touch boundaries, corridors, and tracing tolerances

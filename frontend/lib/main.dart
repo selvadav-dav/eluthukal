@@ -7,6 +7,8 @@ import 'package:video_player_win/video_player_win.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/main_navigation_screen.dart';
 import 'services/auth_service.dart';
+import 'services/inactivity_service.dart';
+import 'services/name_repair_service.dart';
 import 'services/progress_service.dart';
 import 'services/tamil_tts_service.dart';
 import 'theme/app_theme.dart';
@@ -48,11 +50,20 @@ void main() async {
   // Initialize Tamil TTS service at startup for zero-latency pronunciation
   unawaited(TamilTtsService.instance.init());
 
+  // Older builds saved English names in Tamil script; restore the typed name.
+  await NameRepairService.repairSavedNames();
+
   final authService = AuthService();
-  final progressService = ProgressService();
 
   // Check saved session
   await authService.loadSession();
+
+  // App unused for 6+ months: sign out and clear this device's user data
+  // (the server deletes the account itself). Must run before ProgressService
+  // loads the saved progress.
+  await InactivityService.enforce(authService);
+
+  final progressService = ProgressService();
 
   // Sync profile name with progress service if logged in
   if (authService.isAuthenticated && authService.currentUser != null) {

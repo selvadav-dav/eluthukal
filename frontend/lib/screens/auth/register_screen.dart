@@ -4,6 +4,10 @@ import '../../services/auth_service.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/bouncy_button.dart';
 import '../../widgets/kid_scaffold_background.dart';
+import '../../services/language_service.dart';
+
+/// Pick the Tamil or English text for the user's chosen app language.
+String _t(String ta, String en) => LanguageService.instance.tr(ta, en);
 
 class RegisterScreen extends StatefulWidget {
   final AuthService authService;
@@ -56,7 +60,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (password != confirmPassword) {
       setState(() {
-        _errorMessage = 'கடவுச்சொற்கள் பொருந்தவில்லை';
+        _errorMessage = _t('கடவுச்சொற்கள் பொருந்தவில்லை', 'Passwords do not match');
       });
       return;
     }
@@ -88,7 +92,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'பதிவு வெற்றிகரமாக முடிந்தது! 🎉',
+                  _t('பதிவு வெற்றிகரமாக முடிந்தது! 🎉', 'Registration successful! 🎉'),
                   style: GoogleFonts.catamaran(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -170,7 +174,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const SizedBox(height: 4),
 
                     Text(
-                      'புதிய கணக்கு தொடங்குங்கள்',
+                      _t('புதிய கணக்கு தொடங்குங்கள்', 'Create a new account'),
                       textAlign: TextAlign.center,
                       style: GoogleFonts.catamaran(
                         fontSize: 20,
@@ -181,7 +185,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const SizedBox(height: 4),
 
                     Text(
-                      'தமிழோடு இனிமையாய் வளர்வோம்!',
+                      _t('தமிழோடு இனிமையாய் வளர்வோம்!', 'Let\'s grow happily with Tamil!'),
                       textAlign: TextAlign.center,
                       style: GoogleFonts.catamaran(
                         fontSize: 14,
@@ -238,7 +242,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // 1. பெயர் (Name)
-                          _buildFieldLabel('பெயர்', Icons.person_rounded),
+                          _buildFieldLabel(_t('பெயர்', 'Name'), Icons.person_rounded),
                           const SizedBox(height: 6),
                           TextFormField(
                             controller: _nameController,
@@ -249,12 +253,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               color: AppColors.textDark,
                             ),
                             decoration: _buildInputDecoration(
-                              hintText: 'உங்கள் முழுப் பெயர்',
+                              hintText: _t('உங்கள் முழுப் பெயர்', 'Your full name'),
                               prefixIcon: Icons.badge_outlined,
                             ),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
-                                return 'உங்கள் பெயரை உள்ளிடவும்';
+                                return _t('உங்கள் பெயரை உள்ளிடவும்', 'Please enter your name');
                               }
                               return null;
                             },
@@ -262,7 +266,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 18),
 
                           // 2. மின்னஞ்சல் (Email)
-                          _buildFieldLabel('மின்னஞ்சல்', Icons.email_rounded),
+                          _buildFieldLabel(_t('மின்னஞ்சல்', 'Email'), Icons.email_rounded),
                           const SizedBox(height: 6),
                           TextFormField(
                             controller: _emailController,
@@ -279,11 +283,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
-                                return 'மின்னஞ்சல் முகவரி தேவை';
+                                return _t('மின்னஞ்சல் முகவரி தேவை', 'Email address is required');
                               }
                               final trimmed = value.trim();
                               if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(trimmed)) {
-                                return 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்';
+                                return _t('சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்', 'Please enter a valid email address');
                               }
                               return null;
                             },
@@ -291,7 +295,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 18),
 
                           // 3. கைபேசி எண் (Phone Number)
-                          _buildFieldLabel('கைபேசி எண்', Icons.phone_android_rounded),
+                          _buildFieldLabel(_t('கைபேசி எண்', 'Mobile number'), Icons.phone_android_rounded),
                           const SizedBox(height: 6),
                           TextFormField(
                             controller: _phoneController,
@@ -325,11 +329,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
-                                return 'கைபேசி எண் தேவை';
+                                return _t('கைபேசி எண் தேவை', 'Mobile number is required');
                               }
                               final digits = value.replaceAll(RegExp(r'\D'), '');
                               if (digits.length != 10) {
-                                return 'சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடவும்';
+                                return _t('சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடவும்', 'Please enter a valid 10-digit mobile number');
                               }
                               return null;
                             },
@@ -337,7 +341,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 18),
 
                           // 4. கடவுச்சொல் (Password)
-                          _buildFieldLabel('கடவுச்சொல்', Icons.lock_rounded),
+                          _buildFieldLabel(_t('கடவுச்சொல்', 'Password'), Icons.lock_rounded),
                           const SizedBox(height: 6),
                           TextFormField(
                             controller: _passwordController,
@@ -348,7 +352,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               color: AppColors.textDark,
                             ),
                             decoration: _buildInputDecoration(
-                              hintText: 'குறைந்தது 6 எழுத்துகள்',
+                              hintText: _t('குறைந்தது 6 எழுத்துகள்', 'At least 6 characters'),
                               prefixIcon: Icons.lock_outline_rounded,
                               suffixIcon: IconButton(
                                 icon: Icon(
@@ -365,10 +369,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'கடவுச்சொல் தேவை';
+                                return _t('கடவுச்சொல் தேவை', 'Password is required');
                               }
                               if (value.length < 6) {
-                                return 'கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்';
+                                return _t('கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்', 'Password must be at least 6 characters');
                               }
                               return null;
                             },
@@ -376,7 +380,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 18),
 
                           // 4. கடவுச்சொல்லை உறுதிப்படுத்தவும் (Confirm Password)
-                          _buildFieldLabel('கடவுச்சொல்லை உறுதிப்படுத்தவும்', Icons.lock_clock_rounded),
+                          _buildFieldLabel(_t('கடவுச்சொல்லை உறுதிப்படுத்தவும்', 'Confirm password'), Icons.lock_clock_rounded),
                           const SizedBox(height: 6),
                           TextFormField(
                             controller: _confirmPasswordController,
@@ -387,7 +391,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               color: AppColors.textDark,
                             ),
                             decoration: _buildInputDecoration(
-                              hintText: 'கடவுச்சொல்லை மீண்டும் உள்ளிடவும்',
+                              hintText: _t('கடவுச்சொல்லை மீண்டும் உள்ளிடவும்', 'Re-enter your password'),
                               prefixIcon: Icons.verified_user_outlined,
                               suffixIcon: IconButton(
                                 icon: Icon(
@@ -404,10 +408,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'கடவுச்சொல்லை உறுதிப்படுத்தவும்';
+                                return _t('கடவுச்சொல்லை உறுதிப்படுத்தவும்', 'Confirm password');
                               }
                               if (value != _passwordController.text) {
-                                return 'கடவுச்சொற்கள் பொருந்தவில்லை';
+                                return _t('கடவுச்சொற்கள் பொருந்தவில்லை', 'Passwords do not match');
                               }
                               return null;
                             },
@@ -448,7 +452,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ),
                                 )
                               : Text(
-                                  'பதிவு செய்யவும்',
+                                  _t('பதிவு செய்யவும்', 'Sign up'),
                                   style: GoogleFonts.catamaran(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
@@ -475,7 +479,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: RichText(
                           textAlign: TextAlign.center,
                           text: TextSpan(
-                            text: 'ஏற்கனவே கணக்கு உள்ளதா? ',
+                            text: _t('ஏற்கனவே கணக்கு உள்ளதா? ', 'Already have an account? '),
                             style: GoogleFonts.catamaran(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -483,7 +487,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                             children: [
                               TextSpan(
-                                text: 'உள்நுழையவும்',
+                                text: _t('உள்நுழையவும்', 'Login'),
                                 style: GoogleFonts.catamaran(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,

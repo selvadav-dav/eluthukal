@@ -73,6 +73,9 @@ class LanguageService extends ChangeNotifier {
   String get vowelsTitle => currentLanguage.vowelsTitle;
   String get consonantsTitle => currentLanguage.consonantsTitle;
 
+  /// Returns [ta] or [en] depending on the selected language.
+  String tr(String ta, String en) => isEnglish ? en : ta;
+
   // Localized Headings for Main Sections
   String get lessonsHeading => isEnglish ? 'Lessons' : 'கற்றுக்கொள்வோம்';
   String get gamesHeading => isEnglish ? 'Play & Learn' : 'விளையாடிக் கற்போம்';

@@ -74,7 +74,7 @@ class HomeScreen extends StatelessWidget {
                           tag: isEn
                               ? '12 Vowels • 18 Consonants • 216 Combinations'
                               : '12 உயிர் • 18 மெய் • 216 உயிர்மெய்',
-                          imageAsset: 'assets/images/reading.gif',
+                          imageAsset: 'assets/images/reading.webp',
                           gradient: const [Color(0xFFFF9F1C), Color(0xFFFF6B6B)],
                           borderColor: const Color(0xFFFF9F1C),
                           onTap: () => onTabSelect(1),
@@ -90,7 +90,7 @@ class HomeScreen extends StatelessWidget {
                           tag: isEn
                               ? 'Word Car Race • Letter Basket'
                               : 'சொல் கார் பந்தயம் • எழுத்துக் கூடை',
-                          imageAsset: 'assets/images/play.gif',
+                          imageAsset: 'assets/images/play.webp',
                           gradient: const [Color(0xFF8338EC), Color(0xFF3A86FF)],
                           borderColor: const Color(0xFF8338EC),
                           onTap: () => onTabSelect(2),
@@ -106,7 +106,7 @@ class HomeScreen extends StatelessWidget {
                           tag: isEn
                               ? 'Vowels • Consonants • Aytham'
                               : 'உயிர் • மெய் • ஆய்த எழுத்துகள்',
-                          imageAsset: 'assets/images/video.gif',
+                          imageAsset: 'assets/images/video.webp',
                           gradient: const [Color(0xFF2EC4B6), Color(0xFF0F9F90)],
                           borderColor: const Color(0xFF2EC4B6),
                           onTap: () => onTabSelect(3),
@@ -122,7 +122,7 @@ class HomeScreen extends StatelessWidget {
                           tag: isEn
                               ? '5 Quiz Categories • Badges'
                               : '5 வினாடி வினா பிரிவுகள் • பதக்கங்கள்',
-                          imageAsset: 'assets/images/quiz.gif',
+                          imageAsset: 'assets/images/quiz.webp',
                           gradient: const [Color(0xFF4361EE), Color(0xFF4CC9F0)],
                           borderColor: const Color(0xFF4361EE),
                           onTap: () => onTabSelect(4),
@@ -138,7 +138,7 @@ class HomeScreen extends StatelessWidget {
                           tag: isEn
                               ? 'Vowels • Consonants • Combined'
                               : 'உயிர் • மெய் • உயிர்மெய் எழுத்துகள்',
-                          imageAsset: 'assets/images/writing.gif',
+                          imageAsset: 'assets/images/writing.webp',
                           gradient: const [Color(0xFFFF006E), Color(0xFFFF70A6)],
                           borderColor: const Color(0xFFFF006E),
                           onTap: () {

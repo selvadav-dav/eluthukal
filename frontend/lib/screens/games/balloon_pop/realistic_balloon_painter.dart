@@ -360,12 +360,26 @@ class RealisticBalloonPainter extends CustomPainter {
       ],
     );
 
-    final textSpan = TextSpan(text: letter, style: textStyle);
-    final textPainter = TextPainter(
-      text: textSpan,
+    var textPainter = TextPainter(
+      text: TextSpan(text: letter, style: textStyle),
       textAlign: TextAlign.center,
       textDirection: TextDirection.ltr,
     )..layout();
+
+    // Keep the letter inside the balloon: wide compound letters (லௌ, ணை…)
+    // are measured and shrunk until they fit the balloon's belly.
+    final maxTextWidth = w * 0.72;
+    if (textPainter.width > maxTextWidth) {
+      final shrink = maxTextWidth / textPainter.width;
+      textPainter = TextPainter(
+        text: TextSpan(
+          text: letter,
+          style: textStyle.copyWith(fontSize: fontSize * shrink),
+        ),
+        textAlign: TextAlign.center,
+        textDirection: TextDirection.ltr,
+      )..layout();
+    }
 
     final textOffset = Offset(
       -textPainter.width / 2,

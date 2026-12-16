@@ -137,7 +137,7 @@ class LearningScreen extends StatelessWidget {
                               ),
                             ),
                             AppMediaImage(
-                              path: 'assets/images/reading.gif',
+                              path: 'assets/images/reading.webp',
                               height: 125,
                               fit: BoxFit.contain,
                             ),

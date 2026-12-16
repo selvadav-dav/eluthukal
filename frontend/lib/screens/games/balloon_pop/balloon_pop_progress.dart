@@ -76,6 +76,13 @@ class BalloonPopProgressService extends ChangeNotifier {
             }
           }
         }
+
+        // Repair older saves: a completed level must have unlocked the next.
+        for (int i = 1; i < 3; i++) {
+          if (_levels[i]?.isCompleted == true && _unlockedLevel < i + 1) {
+            _unlockedLevel = i + 1;
+          }
+        }
       }
       notifyListeners();
     } catch (e) {
@@ -113,10 +120,8 @@ class BalloonPopProgressService extends ChangeNotifier {
       highScore: newHighScore,
     );
 
-    // Sequentially unlock next level if this was the latest unlocked level
-    if (levelNumber == _unlockedLevel && _unlockedLevel < 3) {
-      _unlockedLevel = levelNumber + 1;
-    }
+    // Finishing any level always unlocks the one after it (never re-locks).
+    _unlockedLevel = (levelNumber + 1).clamp(_unlockedLevel, 3);
 
     notifyListeners();
     await _save();

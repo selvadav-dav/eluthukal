@@ -7,6 +7,11 @@ import '../../widgets/bouncy_button.dart';
 import '../../widgets/kid_scaffold_background.dart';
 import '../main_navigation_screen.dart';
 import 'register_screen.dart';
+import '../../services/language_service.dart';
+import '../../services/name_repair_service.dart';
+
+/// Pick the Tamil or English text for the user's chosen app language.
+String _t(String ta, String en) => LanguageService.instance.tr(ta, en);
 
 class LoginScreen extends StatefulWidget {
   final AuthService authService;
@@ -77,7 +82,10 @@ class _LoginScreenState extends State<LoginScreen> {
       // Sync user profile name with ProgressService
       if (result.user!.name.isNotEmpty) {
         widget.progressService.updateProfile(
-          name: result.user!.name,
+          name: NameRepairService.preferTyped(
+            result.user!.name,
+            [widget.progressService.childName],
+          ),
           avatarIndex: widget.progressService.avatarIndex,
         );
       }
@@ -122,7 +130,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (result.user!.name.isNotEmpty) {
         widget.progressService.updateProfile(
-          name: result.user!.name,
+          name: NameRepairService.preferTyped(
+            result.user!.name,
+            [widget.progressService.childName],
+          ),
           avatarIndex: widget.progressService.avatarIndex,
         );
       }
@@ -135,7 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       );
-    } else if (result.message.isNotEmpty && !result.message.contains('ரத்து')) {
+    } else if (result.message.isNotEmpty) {
       setState(() {
         _errorMessage = result.message;
       });
@@ -198,7 +209,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 4),
 
                     Text(
-                      'உள்நுழையவும்',
+                      _t('உள்நுழையவும்', 'Login'),
                       textAlign: TextAlign.center,
                       style: GoogleFonts.catamaran(
                         fontSize: 22,
@@ -209,7 +220,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 4),
 
                     Text(
-                      'மீண்டும் வருக! தமிழ் கற்பதை தொடர்வோம்.',
+                      _t('மீண்டும் வருக! தமிழ் கற்பதை தொடர்வோம்.', 'Welcome back! Let\'s continue learning Tamil.'),
                       textAlign: TextAlign.center,
                       style: GoogleFonts.catamaran(
                         fontSize: 15,
@@ -266,7 +277,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // 1. மின்னஞ்சல் (Email)
-                          _buildFieldLabel('மின்னஞ்சல்', Icons.email_rounded),
+                          _buildFieldLabel(_t('மின்னஞ்சல்', 'Email'), Icons.email_rounded),
                           const SizedBox(height: 6),
                           TextFormField(
                             controller: _emailController,
@@ -283,11 +294,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
-                                return 'மின்னஞ்சல் தேவை';
+                                return _t('மின்னஞ்சல் தேவை', 'Email is required');
                               }
                               final trimmed = value.trim();
                               if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(trimmed)) {
-                                return 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்';
+                                return _t('சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்', 'Please enter a valid email address');
                               }
                               return null;
                             },
@@ -295,7 +306,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const SizedBox(height: 18),
 
                           // 2. கடவுச்சொல் (Password)
-                          _buildFieldLabel('கடவுச்சொல்', Icons.lock_rounded),
+                          _buildFieldLabel(_t('கடவுச்சொல்', 'Password'), Icons.lock_rounded),
                           const SizedBox(height: 6),
                           TextFormField(
                             controller: _passwordController,
@@ -323,7 +334,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'கடவுச்சொல் தேவை';
+                                return _t('கடவுச்சொல் தேவை', 'Password is required');
                               }
                               return null;
                             },
@@ -364,7 +375,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 )
                               : Text(
-                                  'உள்நுழையவும்',
+                                  _t('உள்நுழையவும்', 'Login'),
                                   style: GoogleFonts.catamaran(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
@@ -386,7 +397,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 14),
                           child: Text(
-                            'அல்லது',
+                            _t('அல்லது', 'OR'),
                             style: GoogleFonts.catamaran(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -430,7 +441,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             const SizedBox(width: 12),
                             Text(
-                              'Google உடன் தொடரவும்',
+                              _t('Google உடன் தொடரவும்', 'Continue with Google'),
                               style: GoogleFonts.catamaran(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
@@ -468,7 +479,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         child: Text.rich(
                           TextSpan(
-                            text: 'கணக்கு இல்லையா? ',
+                            text: _t('கணக்கு இல்லையா? ', 'Don\'t have an account? '),
                             style: GoogleFonts.catamaran(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -476,7 +487,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             children: [
                               TextSpan(
-                                text: 'பதிவு செய்யவும்',
+                                text: _t('பதிவு செய்யவும்', 'Sign up'),
                                 style: GoogleFonts.catamaran(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,

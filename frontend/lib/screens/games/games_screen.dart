@@ -114,7 +114,7 @@ class _GamesScreenState extends State<GamesScreen> {
           alignment: Alignment.center,
           child: ClipOval(
             child: AppMediaImage(
-              path: 'assets/images/play.gif',
+              path: 'assets/images/play.webp',
               preferNetwork: true,
               fit: BoxFit.contain,
               fallback: const Icon(

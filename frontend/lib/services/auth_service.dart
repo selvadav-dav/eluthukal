@@ -7,6 +7,10 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/auth_user_model.dart';
 import 'api_config.dart';
+import 'language_service.dart';
+
+/// Pick the Tamil or English text for the user's chosen app language.
+String _t(String ta, String en) => LanguageService.instance.tr(ta, en);
 
 class AuthService extends ChangeNotifier {
   static const String _keyToken = 'agaram_auth_token';
@@ -104,7 +108,7 @@ class AuthService extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
       return AuthResult.failure(
-        'சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.',
+        _t('சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.', 'Could not connect to the server. Please check your internet connection.'),
       );
     }
 
@@ -121,23 +125,23 @@ class AuthService extends ChangeNotifier {
         _isLoading = false;
         notifyListeners();
 
-        return AuthResult.success(user, 'பதிவு வெற்றிகரமாக முடிந்தது!');
+        return AuthResult.success(user, _t('பதிவு வெற்றிகரமாக முடிந்தது!', 'Registration successful!'));
       } else if (response.statusCode == 409) {
         _isLoading = false;
         notifyListeners();
         return AuthResult.failure(
-          'இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.',
+          _t('இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.', 'This email is already registered.'),
         );
       } else {
         _isLoading = false;
         notifyListeners();
-        final msg = responseData['message']?.toString() ?? 'பதிவு செய்வதில் சிக்கல் ஏற்பட்டது';
+        final msg = responseData['message']?.toString() ?? _t('பதிவு செய்வதில் சிக்கல் ஏற்பட்டது', 'There was a problem with registration');
         return AuthResult.failure(_translateError(msg));
       }
     } catch (e) {
       _isLoading = false;
       notifyListeners();
-      return AuthResult.failure('சேவையில் தற்காலிக சிக்கல் ஏற்பட்டுள்ளது.');
+      return AuthResult.failure(_t('சேவையில் தற்காலிக சிக்கல் ஏற்பட்டுள்ளது.', 'Temporary service problem. Please try again.'));
     }
   }
 
@@ -180,7 +184,7 @@ class AuthService extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
       return AuthResult.failure(
-        'சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.',
+        _t('சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.', 'Could not connect to the server. Please check your internet connection.'),
       );
     }
 
@@ -197,21 +201,21 @@ class AuthService extends ChangeNotifier {
         _isLoading = false;
         notifyListeners();
 
-        return AuthResult.success(user, 'உள்நுழைவு வெற்றிகரமாக முடிந்தது!');
+        return AuthResult.success(user, _t('உள்நுழைவு வெற்றிகரமாக முடிந்தது!', 'Login successful!'));
       } else if (response.statusCode == 401) {
         _isLoading = false;
         notifyListeners();
-        return AuthResult.failure('மின்னஞ்சல் அல்லது கடவுச்சொல் தவறாக உள்ளது.');
+        return AuthResult.failure(_t('மின்னஞ்சல் அல்லது கடவுச்சொல் தவறாக உள்ளது.', 'Incorrect email or password.'));
       } else {
         _isLoading = false;
         notifyListeners();
-        final msg = responseData['message']?.toString() ?? 'உள்நுழைவு தோல்வியடைந்தது';
+        final msg = responseData['message']?.toString() ?? _t('உள்நுழைவு தோல்வியடைந்தது', 'Login failed');
         return AuthResult.failure(_translateError(msg));
       }
     } catch (e) {
       _isLoading = false;
       notifyListeners();
-      return AuthResult.failure('சேவையில் தற்காலிக சிக்கல் ஏற்பட்டுள்ளது.');
+      return AuthResult.failure(_t('சேவையில் தற்காலிக சிக்கல் ஏற்பட்டுள்ளது.', 'Temporary service problem. Please try again.'));
     }
   }
 
@@ -231,7 +235,8 @@ class AuthService extends ChangeNotifier {
         // User cancelled popup
         _isLoading = false;
         notifyListeners();
-        return AuthResult.failure('Google உள்நுழைவு ரத்து செய்யப்பட்டது.');
+        // Empty message = cancelled; the login screen shows nothing.
+        return AuthResult.failure('');
       }
 
       final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
@@ -240,7 +245,7 @@ class AuthService extends ChangeNotifier {
         // Backend accepts only a verified Google idToken.
         _isLoading = false;
         notifyListeners();
-        return AuthResult.failure('Google உள்நுழைவு சரிபார்ப்பு தோல்வி. மீண்டும் முயற்சிக்கவும்.');
+        return AuthResult.failure(_t('Google உள்நுழைவு சரிபார்ப்பு தோல்வி. மீண்டும் முயற்சிக்கவும்.', 'Google sign-in verification failed. Please try again.'));
       }
 
       final Map<String, dynamic> payload = {
@@ -279,7 +284,7 @@ class AuthService extends ChangeNotifier {
         _isLoading = false;
         notifyListeners();
         return AuthResult.failure(
-          'சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.',
+          _t('சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.', 'Could not connect to the server. Please check your internet connection.'),
         );
       }
 
@@ -295,18 +300,18 @@ class AuthService extends ChangeNotifier {
         _isLoading = false;
         notifyListeners();
 
-        return AuthResult.success(user, 'Google மூலம் வெற்றிகரமாக உள்நுழைந்துவிட்டது!');
+        return AuthResult.success(user, _t('Google மூலம் வெற்றிகரமாக உள்நுழைந்துவிட்டது!', 'Signed in with Google successfully!'));
       } else {
         _isLoading = false;
         notifyListeners();
-        final msg = responseData['message']?.toString() ?? 'Google உள்நுழைவு தோல்வியடைந்தது';
+        final msg = responseData['message']?.toString() ?? _t('Google உள்நுழைவு தோல்வியடைந்தது', 'Google sign-in failed');
         return AuthResult.failure(_translateError(msg));
       }
     } catch (e) {
       _isLoading = false;
       notifyListeners();
       debugPrint('Google Sign-In Error: $e');
-      return AuthResult.failure('Google உள்நுழைவில் பிழை ஏற்பட்டது: $e');
+      return AuthResult.failure(_t('Google உள்நுழைவில் பிழை ஏற்பட்டது: $e', 'Google sign-in error: $e'));
     }
   }
 
@@ -317,7 +322,7 @@ class AuthService extends ChangeNotifier {
     if (_token == null) await loadSession();
     final token = _token;
     if (token == null || token.isEmpty) {
-      return 'உள்நுழைவு காலாவதியானது. மீண்டும் உள்நுழைந்து முயற்சிக்கவும்.';
+      return _t('உள்நுழைவு காலாவதியானது. மீண்டும் உள்நுழைந்து முயற்சிக்கவும்.', 'Your session has expired. Please log in again.');
     }
     try {
       final res = await http.delete(
@@ -330,12 +335,12 @@ class AuthService extends ChangeNotifier {
         return null;
       }
       if (res.statusCode == 401) {
-        return 'உள்நுழைவு காலாவதியானது. மீண்டும் உள்நுழைந்து முயற்சிக்கவும்.';
+        return _t('உள்நுழைவு காலாவதியானது. மீண்டும் உள்நுழைந்து முயற்சிக்கவும்.', 'Your session has expired. Please log in again.');
       }
-      return 'கணக்கை நீக்க முடியவில்லை. பிறகு முயற்சிக்கவும்.';
+      return _t('கணக்கை நீக்க முடியவில்லை. பிறகு முயற்சிக்கவும்.', 'Could not delete the account. Please try later.');
     } catch (e) {
       debugPrint('Delete account error: $e');
-      return 'சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.';
+      return _t('சேவையகத்துடன் இணைக்க முடியவில்லை. இணைய இணைப்பை சரிபார்க்கவும்.', 'Could not connect to the server. Please check your internet connection.');
     }
   }
 
@@ -367,19 +372,19 @@ class AuthService extends ChangeNotifier {
 
   String _translateError(String raw) {
     if (raw.contains('already registered') || raw.contains('ஏற்கனவே பதிவு')) {
-      return 'இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.';
+      return _t('இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.', 'This email is already registered.');
     }
     if (raw.contains('Invalid credentials') || raw.contains('தவறாக உள்ளது')) {
-      return 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறாக உள்ளது.';
+      return _t('மின்னஞ்சல் அல்லது கடவுச்சொல் தவறாக உள்ளது.', 'Incorrect email or password.');
     }
     if (raw.contains('Email') && raw.contains('required')) {
-      return 'மின்னஞ்சல் முகவரி தேவை.';
+      return _t('மின்னஞ்சல் முகவரி தேவை.', 'Email address is required.');
     }
     if (raw.contains('Password') && raw.contains('required')) {
-      return 'கடவுச்சொல் தேவை.';
+      return _t('கடவுச்சொல் தேவை.', 'Password is required.');
     }
     if (raw.contains('at least 6 characters')) {
-      return 'கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.';
+      return _t('கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.', 'Password must be at least 6 characters.');
     }
     return raw;
   }

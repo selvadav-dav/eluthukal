@@ -212,7 +212,7 @@ class _WritingHistoryScreenState extends State<WritingHistoryScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image.asset(
-                                'assets/images/writing.gif',
+                                'assets/images/writing.webp',
                                 width: 140,
                                 height: 140,
                                 fit: BoxFit.contain,

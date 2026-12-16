@@ -34,6 +34,9 @@ class _BalloonPopLevelScreenState extends State<BalloonPopLevelScreen>
   void initState() {
     super.initState();
     _balloonProgress = BalloonPopProgressService();
+    // Rebuild whenever progress changes (e.g. a level is completed from the
+    // victory dialog's "Next level" flow), so newly unlocked levels show up.
+    _balloonProgress.addListener(_onProgressChanged);
     _cloudController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 24),
@@ -51,8 +54,13 @@ class _BalloonPopLevelScreenState extends State<BalloonPopLevelScreen>
     }
   }
 
+  void _onProgressChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    _balloonProgress.removeListener(_onProgressChanged);
     _cloudController.dispose();
     super.dispose();
   }

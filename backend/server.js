@@ -18,6 +18,8 @@ const { notFoundHandler, globalErrorHandler } = require('./src/middleware/errorM
 const { successResponse } = require('./src/utils/apiResponse');
 const logger = require('./src/utils/logger');
 const UserAuthController = require('./src/controllers/userAuthController');
+const { trackUserActivity } = require('./src/middleware/activityMiddleware');
+const { startInactiveUserCleanup } = require('./src/services/inactiveUserService');
 
 const app = express();
 
@@ -160,7 +162,7 @@ app.post('/delete-account', async (req, res, next) => {
 // ---------------------------------------------------------------------
 // API Routes (Version 1: /api/v1)
 // ---------------------------------------------------------------------
-app.use(config.apiPrefix, apiV1Router);
+app.use(config.apiPrefix, trackUserActivity, apiV1Router);
 
 // ---------------------------------------------------------------------
 // Error Handling

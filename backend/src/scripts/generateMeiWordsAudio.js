@@ -40,7 +40,35 @@ const ALL_WORDS = [
   { letter: 'ற்', word: 'வெற்றிலை', slug: 'word_vetrilai' },
   { letter: 'ற்', word: 'புற்று', slug: 'word_putru' },
   { letter: 'ன்', word: 'மீன்', slug: 'word_meen' },
+  // Mei sample words shown on letter cards that had no audio file yet
+  { letter: 'ச்', word: 'ஈச்ச மரம்', slug: 'word_eecha_maram' },
+  { letter: 'ச்', word: 'ஓலைச்சுவடி', slug: 'word_olaichuvadi' },
+  { letter: 'ண்', word: 'வண்டி', slug: 'word_vandi' },
+  { letter: 'ன்', word: 'கன்னம்', slug: 'word_kannam' },
+  // Other Tamil words used in lessons / reading / games (resolved via hex alias)
+  { letter: '', word: 'காட்டில்', slug: 'word_kaattil' },
+  { letter: '', word: 'முயலும்', slug: 'word_muyalum' },
+  { letter: '', word: 'ஆமையும்', slug: 'word_aamaiyum' },
+  { letter: '', word: 'மலர்', slug: 'word_malar' },
+  { letter: '', word: 'படம்', slug: 'word_padam' },
+  { letter: '', word: 'நாய்', slug: 'word_naai' },
+  { letter: '', word: 'அப்பா', slug: 'word_appa' },
+  { letter: '', word: 'மாமா', slug: 'word_maama' },
+  { letter: '', word: 'வீடு', slug: 'word_veedu' },
+  { letter: '', word: 'காடை', slug: 'word_kaadai' },
+  { letter: '', word: 'யானை', slug: 'word_yaanai' },
+  { letter: '', word: 'பூனை', slug: 'word_poonai' },
+  { letter: '', word: 'மாடு', slug: 'word_maadu' },
+  { letter: '', word: 'பள்ளி', slug: 'word_palli' },
+  { letter: '', word: 'வண்டு', slug: 'word_vandu' },
+  { letter: '', word: 'பாப்பா', slug: 'word_paappa' },
+  { letter: '', word: 'ஆலமரம்', slug: 'word_aalamaram' },
+  { letter: '', word: 'புத்தகம்', slug: 'word_puthagam' },
 ];
+
+// Optional: pass slugs to generate only those words, e.g.
+//   node generateMeiWordsAudio.js word_vandi word_kannam
+const ONLY_SLUGS = process.argv.slice(2);
 
 function downloadTts(url) {
   return new Promise((resolve, reject) => {
@@ -98,7 +126,10 @@ async function fetchAudioForWord(wordText) {
 async function run() {
   console.log('Generating and boosting audio for all Mei words...');
 
-  for (const item of ALL_WORDS) {
+  const items = ONLY_SLUGS.length
+    ? ALL_WORDS.filter((w) => ONLY_SLUGS.includes(w.slug))
+    : ALL_WORDS;
+  for (const item of items) {
     const rawPath = path.join(WORDS_DIR, `${item.slug}.raw.mp3`);
     const finalPath = path.join(WORDS_DIR, `${item.slug}.mp3`);
 

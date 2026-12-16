@@ -19,19 +19,19 @@ extension MascotPoseAsset on MascotPose {
   String get assetPath {
     switch (this) {
       case MascotPose.welcome:
-        return 'assets/images/vanakam.gif';
+        return 'assets/images/vanakam.webp';
       case MascotPose.learn:
-        return 'assets/images/reading.gif';
+        return 'assets/images/reading.webp';
       case MascotPose.game:
-        return 'assets/images/play.gif';
+        return 'assets/images/play.webp';
       case MascotPose.quiz:
-        return 'assets/images/quiz.gif';
+        return 'assets/images/quiz.webp';
       case MascotPose.story:
         return 'assets/images/story.png';
       case MascotPose.video:
-        return 'assets/images/video.gif';
+        return 'assets/images/video.webp';
       case MascotPose.writing:
-        return 'assets/images/writing.gif';
+        return 'assets/images/writing.webp';
     }
   }
 }
@@ -114,8 +114,8 @@ class _MascotWidgetState extends State<MascotWidget> with SingleTickerProviderSt
   Widget _buildMascotImage(double height) {
     final rawPath = widget.pose.assetPath;
 
-    // Local animated GIFs (reading.gif, play.gif, quiz.gif, video.gif, writing.gif)
-    if (rawPath.endsWith('.gif')) {
+    // Local animations (reading.webp, play.webp, quiz.webp, video.webp, writing.webp)
+    if (rawPath.endsWith('.gif') || rawPath.endsWith('.webp')) {
       return Image.asset(
         rawPath,
         height: height,
