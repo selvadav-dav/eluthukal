@@ -88,7 +88,7 @@ const legalPage = (title, body) => `<!DOCTYPE html>
     h1 { color: #FF9F1C; text-align: center; font-size: 1.5em; }
     h2 { color: #2EC4B6; margin-top: 28px; }
     h3 { margin: 18px 0 4px; font-size: 1.02em; }
-    p { margin: 6px 0; }
+    p { margin: 6px 0; text-align: justify; }
     .meta { text-align: center; color: #555; }
     .ta { background: #FFF7EA; border-radius: 12px; padding: 4px 18px 12px; margin: 18px 0; }
     .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
