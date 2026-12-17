@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../data/story_data.dart';
 import '../../models/story_model.dart';
 import '../../services/audio_service.dart';
@@ -27,6 +28,8 @@ class ReadingScreen extends StatefulWidget {
 
 class _ReadingScreenState extends State<ReadingScreen> {
   int _currentPage = 0;
+  // Direction of the last page change, so the card slides the right way.
+  bool _slideForward = true;
   StoryModel _story = hareAndTortoiseStory;
   final AudioService _audioService = AudioService();
 
@@ -59,6 +62,7 @@ class _ReadingScreenState extends State<ReadingScreen> {
     TamilTtsService.stopSpeech();
     if (_currentPage < _story.pages.length - 1) {
       setState(() {
+        _slideForward = true;
         _currentPage++;
       });
     } else {
@@ -85,8 +89,22 @@ class _ReadingScreenState extends State<ReadingScreen> {
     TamilTtsService.stopSpeech();
     if (_currentPage > 0) {
       setState(() {
+        _slideForward = false;
         _currentPage--;
       });
+    }
+  }
+
+  /// Swipe left = next page, swipe right = previous page.
+  /// On the last page a swipe does nothing; the story is finished only with
+  /// the button, so a stray swipe never ends it by accident.
+  void _onCardSwipe(DragEndDetails details) {
+    final velocity = details.primaryVelocity ?? 0;
+    if (velocity.abs() < 250) return;
+    if (velocity < 0) {
+      if (_currentPage < _story.pages.length - 1) _onNext();
+    } else {
+      _onPrev();
     }
   }
 
@@ -97,14 +115,19 @@ class _ReadingScreenState extends State<ReadingScreen> {
 
   void _showInteractiveWordDialog(StoryInteractiveWord word) {
     // Speak the Tamil word immediately with voice
-    _audioService.playTamilAudio(word.displayLabel, fallbackTamilText: word.word);
+    _audioService.playTamilAudio(
+      word.displayLabel,
+      fallbackTamilText: word.word,
+    );
 
     showDialog(
       context: context,
       barrierDismissible: true,
       builder: (ctx) {
         return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(32),
+          ),
           elevation: 12,
           backgroundColor: Colors.white,
           child: Container(
@@ -113,7 +136,10 @@ class _ReadingScreenState extends State<ReadingScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(32),
-              border: Border.all(color: AppColors.storyColor.withValues(alpha: 0.35), width: 3),
+              border: Border.all(
+                color: AppColors.storyColor.withValues(alpha: 0.35),
+                width: 3,
+              ),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -123,9 +149,15 @@ class _ReadingScreenState extends State<ReadingScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     GestureDetector(
-                      onTap: () => _audioService.playTamilAudio(word.displayLabel, fallbackTamilText: word.word),
+                      onTap: () => _audioService.playTamilAudio(
+                        word.displayLabel,
+                        fallbackTamilText: word.word,
+                      ),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.primaryLight.withValues(alpha: 0.6),
                           borderRadius: BorderRadius.circular(16),
@@ -142,14 +174,22 @@ class _ReadingScreenState extends State<ReadingScreen> {
                               ),
                             ),
                             const SizedBox(width: 6),
-                            const Icon(Icons.volume_up_rounded, size: 18, color: AppColors.primaryDark),
+                            const Icon(
+                              Icons.volume_up_rounded,
+                              size: 18,
+                              color: AppColors.primaryDark,
+                            ),
                           ],
                         ),
                       ),
                     ),
                     IconButton(
                       onPressed: () => Navigator.of(ctx).pop(),
-                      icon: const Icon(Icons.close_rounded, color: AppColors.textMuted, size: 26),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        color: AppColors.textMuted,
+                        size: 26,
+                      ),
                       tooltip: 'மூடு',
                     ),
                   ],
@@ -158,7 +198,10 @@ class _ReadingScreenState extends State<ReadingScreen> {
 
                 // Word Illustration Image (Tappable for audio!)
                 GestureDetector(
-                  onTap: () => _audioService.playTamilAudio(word.displayLabel, fallbackTamilText: word.word),
+                  onTap: () => _audioService.playTamilAudio(
+                    word.displayLabel,
+                    fallbackTamilText: word.word,
+                  ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(22),
                     child: Container(
@@ -167,13 +210,20 @@ class _ReadingScreenState extends State<ReadingScreen> {
                       decoration: BoxDecoration(
                         color: AppColors.surfaceLight,
                         borderRadius: BorderRadius.circular(22),
-                        border: Border.all(color: AppColors.storyColor.withValues(alpha: 0.2), width: 2),
+                        border: Border.all(
+                          color: AppColors.storyColor.withValues(alpha: 0.2),
+                          width: 2,
+                        ),
                       ),
                       child: AppMediaImage(
                         path: word.imagePath,
                         fit: BoxFit.cover,
                         fallback: const Center(
-                          child: Icon(Icons.image_rounded, size: 48, color: AppColors.storyColor),
+                          child: Icon(
+                            Icons.image_rounded,
+                            size: 48,
+                            color: AppColors.storyColor,
+                          ),
                         ),
                       ),
                     ),
@@ -184,7 +234,9 @@ class _ReadingScreenState extends State<ReadingScreen> {
                 // Meaning & explanation in Tamil (Tappable for audio!)
                 if (word.meaning != null && word.meaning!.isNotEmpty) ...[
                   GestureDetector(
-                    onTap: () => _audioService.playTamilAudio(word.meaning ?? word.displayLabel),
+                    onTap: () => _audioService.playTamilAudio(
+                      word.meaning ?? word.displayLabel,
+                    ),
                     child: Text(
                       word.meaning!,
                       style: AppTextStyles.bodyTextBold.copyWith(
@@ -199,18 +251,30 @@ class _ReadingScreenState extends State<ReadingScreen> {
 
                 // Sound pronunciation button
                 BouncyButton(
-                  onPressed: () => _audioService.playTamilAudio(word.displayLabel, fallbackTamilText: word.word),
+                  onPressed: () => _audioService.playTamilAudio(
+                    word.displayLabel,
+                    fallbackTamilText: word.word,
+                  ),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceLight,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.storyColor.withValues(alpha: 0.3)),
+                      border: Border.all(
+                        color: AppColors.storyColor.withValues(alpha: 0.3),
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.volume_up_rounded, color: AppColors.storyColor, size: 20),
+                        const Icon(
+                          Icons.volume_up_rounded,
+                          color: AppColors.storyColor,
+                          size: 20,
+                        ),
                         const SizedBox(width: 8),
                         Text(
                           'ஒலிப்பைக் கேட்க',
@@ -233,7 +297,9 @@ class _ReadingScreenState extends State<ReadingScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(colors: AppColors.orangeGradient),
+                        gradient: const LinearGradient(
+                          colors: AppColors.orangeGradient,
+                        ),
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
@@ -246,7 +312,11 @@ class _ReadingScreenState extends State<ReadingScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 18),
+                          const Icon(
+                            Icons.arrow_back_rounded,
+                            color: Colors.white,
+                            size: 18,
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             'கதைக்குத் திரும்பு',
@@ -287,8 +357,10 @@ class _ReadingScreenState extends State<ReadingScreen> {
 
     // 2. Substring / base word match in current page's interactiveWords
     for (final iw in _page.interactiveWords) {
-      if (cleanWord.startsWith(iw.word) || iw.word.startsWith(cleanWord) ||
-          cleanWord.startsWith(iw.displayLabel) || iw.displayLabel.startsWith(cleanWord)) {
+      if (cleanWord.startsWith(iw.word) ||
+          iw.word.startsWith(cleanWord) ||
+          cleanWord.startsWith(iw.displayLabel) ||
+          iw.displayLabel.startsWith(cleanWord)) {
         return iw;
       }
     }
@@ -314,7 +386,9 @@ class _ReadingScreenState extends State<ReadingScreen> {
               if (rawWord.isEmpty) return const SizedBox.shrink();
 
               // Extract punctuation from rawWord
-              final cleanWord = rawWord.replaceAll(RegExp(r'[.,!?:;"\(\)]'), '').trim();
+              final cleanWord = rawWord
+                  .replaceAll(RegExp(r'[.,!?:;"\(\)]'), '')
+                  .trim();
               final punctuation = rawWord.replaceAll(cleanWord, '').trim();
 
               final matchedWord = _findMatchingInteractiveWord(cleanWord);
@@ -326,7 +400,10 @@ class _ReadingScreenState extends State<ReadingScreen> {
                     BouncyButton(
                       onPressed: () => _showInteractiveWordDialog(matchedWord),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFFFF4E5),
                           borderRadius: BorderRadius.circular(12),
@@ -336,7 +413,9 @@ class _ReadingScreenState extends State<ReadingScreen> {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.storyColor.withValues(alpha: 0.12),
+                              color: AppColors.storyColor.withValues(
+                                alpha: 0.12,
+                              ),
                               blurRadius: 4,
                               offset: const Offset(0, 2),
                             ),
@@ -350,7 +429,9 @@ class _ReadingScreenState extends State<ReadingScreen> {
                             color: AppColors.storyColor,
                             decoration: TextDecoration.underline,
                             decorationStyle: TextDecorationStyle.solid,
-                            decorationColor: AppColors.storyColor.withValues(alpha: 0.5),
+                            decorationColor: AppColors.storyColor.withValues(
+                              alpha: 0.5,
+                            ),
                           ),
                         ),
                       ),
@@ -393,7 +474,10 @@ class _ReadingScreenState extends State<ReadingScreen> {
         decoration: BoxDecoration(
           color: AppColors.surfaceLight,
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: AppColors.storyColor.withValues(alpha: 0.25), width: 2),
+          border: Border.all(
+            color: AppColors.storyColor.withValues(alpha: 0.25),
+            width: 2,
+          ),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(26),
@@ -408,7 +492,11 @@ class _ReadingScreenState extends State<ReadingScreen> {
               path: _page.imagePath,
               fit: BoxFit.cover,
               fallback: const Center(
-                child: Icon(Icons.auto_stories_rounded, size: 48, color: AppColors.storyColor),
+                child: Icon(
+                  Icons.auto_stories_rounded,
+                  size: 48,
+                  color: AppColors.storyColor,
+                ),
               ),
             ),
           ),
@@ -449,21 +537,33 @@ class _ReadingScreenState extends State<ReadingScreen> {
                         const SizedBox(width: 12),
                         Flexible(
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(18),
-                              border: Border.all(color: AppColors.storyColor.withValues(alpha: 0.4), width: 2),
+                              border: Border.all(
+                                color: AppColors.storyColor.withValues(
+                                  alpha: 0.4,
+                                ),
+                                width: 2,
+                              ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppColors.storyColor.withValues(alpha: 0.15),
+                                  color: AppColors.storyColor.withValues(
+                                    alpha: 0.15,
+                                  ),
                                   blurRadius: 10,
                                   offset: const Offset(0, 3),
                                 ),
                               ],
                             ),
                             child: Text(
-                              isEn ? "Let's read the story together!" : 'முயலும் ஆமையும் கதையை வாசிப்போம்!',
+                              isEn
+                                  ? "Let's read the story together!"
+                                  : 'முயலும் ஆமையும் கதையை வாசிப்போம்!',
                               style: AppTextStyles.cardTitle.copyWith(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w800,
@@ -487,7 +587,9 @@ class _ReadingScreenState extends State<ReadingScreen> {
                           width: isActive ? 26 : 8,
                           height: 8,
                           decoration: BoxDecoration(
-                            color: isActive ? AppColors.storyColor : const Color(0xFFDCDCE0),
+                            color: isActive
+                                ? AppColors.storyColor
+                                : const Color(0xFFDCDCE0),
                             borderRadius: BorderRadius.circular(10),
                           ),
                         );
@@ -495,66 +597,104 @@ class _ReadingScreenState extends State<ReadingScreen> {
                     ),
                     const SizedBox(height: 16),
 
-                    // Story Page Card
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 350),
-                      transitionBuilder: (child, animation) => FadeTransition(
-                        opacity: animation,
-                        child: ScaleTransition(
-                          scale: Tween<double>(begin: 0.95, end: 1.0).animate(animation),
-                          child: child,
-                        ),
-                      ),
-                      child: Container(
-                        key: ValueKey<int>(_currentPage),
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(32),
-                          border: Border.all(color: AppColors.storyColor.withValues(alpha: 0.35), width: 2.5),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.storyColor.withValues(alpha: 0.18),
-                              blurRadius: 20,
-                              offset: const Offset(0, 8),
+                    // Story Page Card (swipe left/right to change page)
+                    GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onHorizontalDragEnd: _onCardSwipe,
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 350),
+                        transitionBuilder: (child, animation) {
+                          // Incoming card enters from the swipe side; the
+                          // outgoing card leaves toward the opposite side.
+                          final isIncoming =
+                              child.key == ValueKey<int>(_currentPage);
+                          final dir = _slideForward ? 1.0 : -1.0;
+                          final begin = Offset(
+                            isIncoming ? 0.35 * dir : -0.35 * dir,
+                            0,
+                          );
+                          return FadeTransition(
+                            opacity: animation,
+                            child: SlideTransition(
+                              position:
+                                  Tween<Offset>(
+                                    begin: begin,
+                                    end: Offset.zero,
+                                  ).animate(
+                                    CurvedAnimation(
+                                      parent: animation,
+                                      curve: Curves.easeOutCubic,
+                                    ),
+                                  ),
+                              child: child,
                             ),
-                          ],
-                        ),
-                        child: Column(
-                          children: [
-                            // Scene character tag
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-                              decoration: BoxDecoration(
-                                color: AppColors.primaryLight.withValues(alpha: 0.6),
-                                borderRadius: BorderRadius.circular(16),
+                          );
+                        },
+                        child: Container(
+                          key: ValueKey<int>(_currentPage),
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(32),
+                            border: Border.all(
+                              color: AppColors.storyColor.withValues(
+                                alpha: 0.35,
                               ),
-                              child: Text(
-                                _page.characterName,
-                                style: AppTextStyles.cardTitle.copyWith(
-                                  fontSize: 14,
-                                  color: AppColors.primaryDark,
+                              width: 2.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.storyColor.withValues(
+                                  alpha: 0.18,
+                                ),
+                                blurRadius: 20,
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            children: [
+                              // Scene character tag
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryLight.withValues(
+                                    alpha: 0.6,
+                                  ),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Text(
+                                  _page.characterName,
+                                  style: AppTextStyles.cardTitle.copyWith(
+                                    fontSize: 14,
+                                    color: AppColors.primaryDark,
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 12),
+                              const SizedBox(height: 12),
 
-                            // Cartoon Illustration Image
-                            _buildSceneIllustration(),
-                            const SizedBox(height: 16),
+                              // Cartoon Illustration Image
+                              _buildSceneIllustration(),
+                              const SizedBox(height: 16),
 
-                            // Short Tamil sentence (Page 1 has 3 interactive words, Pages 2-6 clean text)
-                            _buildStorySentence(),
-                            const SizedBox(height: 16),
+                              // Short Tamil sentence (Page 1 has 3 interactive words, Pages 2-6 clean text)
+                              _buildStorySentence(),
+                              const SizedBox(height: 16),
 
-                            // Audio narration button
-                            CustomAudioButton(
-                              label: isEn ? 'Listen to Story' : 'வாசிப்பைக் கேட்போம்',
-                              color: AppColors.storyColor,
-                              onTap: _playNarrator,
-                            ),
-                          ],
+                              // Audio narration button
+                              CustomAudioButton(
+                                label: isEn
+                                    ? 'Listen to Story'
+                                    : 'வாசிப்பைக் கேட்போம்',
+                                color: AppColors.storyColor,
+                                onTap: _playNarrator,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -569,22 +709,32 @@ class _ReadingScreenState extends State<ReadingScreen> {
                             child: BouncyButton(
                               onPressed: _onPrev,
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 12,
+                                ),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: AppColors.borderLight, width: 2),
+                                  border: Border.all(
+                                    color: AppColors.borderLight,
+                                    width: 2,
+                                  ),
                                 ),
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Icon(Icons.arrow_back_ios_new_rounded, size: 15),
+                                      const Icon(
+                                        Icons.arrow_back_ios_new_rounded,
+                                        size: 15,
+                                      ),
                                       const SizedBox(width: 6),
                                       Text(
                                         isEn ? 'Previous' : 'முந்தையது',
-                                        style: AppTextStyles.bodyTextBold.copyWith(fontSize: 14),
+                                        style: AppTextStyles.bodyTextBold
+                                            .copyWith(fontSize: 14),
                                       ),
                                     ],
                                   ),
@@ -610,15 +760,24 @@ class _ReadingScreenState extends State<ReadingScreen> {
                           child: BouncyButton(
                             onPressed: _onNext,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
-                                  colors: isLastPage ? AppColors.greenGradient : AppColors.orangeGradient,
+                                  colors: isLastPage
+                                      ? AppColors.greenGradient
+                                      : AppColors.orangeGradient,
                                 ),
                                 borderRadius: BorderRadius.circular(20),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: (isLastPage ? AppColors.mintGreen : AppColors.primary).withValues(alpha: 0.4),
+                                    color:
+                                        (isLastPage
+                                                ? AppColors.mintGreen
+                                                : AppColors.primary)
+                                            .withValues(alpha: 0.4),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
                                   ),
@@ -633,11 +792,19 @@ class _ReadingScreenState extends State<ReadingScreen> {
                                       isLastPage
                                           ? (isEn ? 'Finish' : 'முடித்தேன்')
                                           : (isEn ? 'Next' : 'அடுத்தது'),
-                                      style: AppTextStyles.bodyTextBold.copyWith(color: Colors.white, fontSize: 14),
+                                      style: AppTextStyles.bodyTextBold
+                                          .copyWith(
+                                            color: Colors.white,
+                                            fontSize: 14,
+                                          ),
                                     ),
                                     if (!isLastPage) ...[
                                       const SizedBox(width: 6),
-                                      const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 15),
+                                      const Icon(
+                                        Icons.arrow_forward_ios_rounded,
+                                        color: Colors.white,
+                                        size: 15,
+                                      ),
                                     ],
                                   ],
                                 ),

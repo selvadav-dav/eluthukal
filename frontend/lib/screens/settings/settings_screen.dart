@@ -8,7 +8,6 @@ import '../../theme/app_text_styles.dart';
 import '../../widgets/bouncy_button.dart';
 import '../../widgets/kid_app_bar.dart';
 import '../../widgets/kid_scaffold_background.dart';
-import '../../widgets/mascot_widget.dart';
 import '../auth/login_screen.dart';
 import '../../widgets/delete_account_dialog.dart';
 import '../language/language_selection_screen.dart';
@@ -498,11 +497,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         children: [
                           Row(
                             children: [
-                              const MascotWidget(
-                                pose: MascotPose.welcome,
-                                size: MascotSize.small,
-                                customHeight: 80,
-                                animate: false,
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(18),
+                                child: Image.asset(
+                                  'assets/images/app_logo.png',
+                                  width: 80,
+                                  height: 80,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
                               const SizedBox(width: 14),
                               Expanded(
