@@ -36,10 +36,6 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const fillDefaultCredentials = () => {
-    setUsername('superadmin');
-    setPassword('Admin@123');
-  };
 
   return (
     <div className="login-container">
@@ -167,22 +163,6 @@ export const LoginPage: React.FC = () => {
           </button>
         </form>
 
-        {/* Demo Credentials Hint */}
-        <div className="login-hint">
-          <div style={{ fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)', fontSize: '13px' }}>
-            {t('login_demo_hint_title')}
-          </div>
-          <div>User: <code>superadmin</code></div>
-          <div>Pass: <code>Admin@123</code></div>
-          <button
-            type="button"
-            onClick={fillDefaultCredentials}
-            className="btn btn-secondary btn-sm"
-            style={{ marginTop: '10px', width: '100%', fontSize: '13px' }}
-          >
-            {t('login_autofill_btn')}
-          </button>
-        </div>
       </div>
     </div>
   );

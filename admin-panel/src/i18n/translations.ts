@@ -8,9 +8,9 @@ export type Language = 'ta' | 'en';
 export const translations = {
   ta: {
     // App & Branding
-    app_title: 'ELUTHUKAL',
-    app_subtitle: 'அகரம் நிர்வாகப் பலகை',
-    app_version_info: 'AGARAM v1.0.0 • அகரம் நிர்வாகத் தளம்',
+    app_title: 'DEVI TAMIL',
+    app_subtitle: 'தேவி தமிழ் நிர்வாகப் பலகை',
+    app_version_info: 'DEVI TAMIL v1.0.0 • தேவி தமிழ் நிர்வாகத் தளம்',
     switch_language: 'English-க்கு மாறுக',
     language_current: 'தமிழ்',
 
@@ -65,8 +65,8 @@ export const translations = {
     header_logout_btn: 'வெளியேறு',
 
     // Login Page
-    login_title: 'AGARAM Admin',
-    login_subtitle: 'அகரம் தமிழ் கற்றல் நிர்வாகப் பலகை',
+    login_title: 'Devi Tamil Admin',
+    login_subtitle: 'தேவி தமிழ் கற்றல் நிர்வாகப் பலகை',
     login_username_label: 'பயனர் பெயர் (Username / Email)',
     login_username_placeholder: 'எ.கா. superadmin',
     login_password_label: 'கடவுச்சொல் (Password)',
@@ -80,7 +80,7 @@ export const translations = {
 
     // Dashboard Page
     dash_welcome_title: 'வணக்கம், நிர்வாகி! 👋',
-    dash_welcome_desc: 'அகரம் தளத்தின் தற்போதைய கற்றல் விவரங்கள் மற்றும் மாணவர்களின் முன்னேற்றக் கண்ணோட்டம்.',
+    dash_welcome_desc: 'தேவி தமிழ் தளத்தின் தற்போதைய கற்றல் விவரங்கள் மற்றும் மாணவர்களின் முன்னேற்றக் கண்ணோட்டம்.',
     dash_add_letter_quick: '+ புதிய எழுத்து சேர்க்க',
     dash_quiz_quick: 'வினாடி வினா',
     dash_total_users: 'மொத்த மாணவர்கள் (Users)',
@@ -365,7 +365,7 @@ export const translations = {
     settings_pass_err_len: 'புதிய கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்',
     settings_pass_err_fill: 'அனைத்து புலங்களையும் நிரப்பவும்',
     settings_conn_heading: 'இணைப்பு விவரங்கள் (Backend Connection)',
-    settings_conn_desc: 'அகரம் பின்தளம் (AGARAM Node.js + Express REST API):',
+    settings_conn_desc: 'தேவி தமிழ் பின்தளம் (DEVI TAMIL Node.js + Express REST API):',
 
     // File Upload Component
     upload_click: 'கோப்பைத் தேர்ந்தெடுக்க கிளிக் செய்க',
@@ -538,9 +538,9 @@ export const translations = {
 
   en: {
     // App & Branding
-    app_title: 'ELUTHUKAL',
+    app_title: 'DEVI TAMIL',
     app_subtitle: 'Educational Admin Panel',
-    app_version_info: 'AGARAM v1.0.0 • Tamil Learning Platform',
+    app_version_info: 'DEVI TAMIL v1.0.0 • Tamil Learning Platform',
     switch_language: 'தமிழுக்கு மாறுக',
     language_current: 'English',
 
@@ -595,7 +595,7 @@ export const translations = {
     header_logout_btn: 'Logout',
 
     // Login Page
-    login_title: 'AGARAM Admin',
+    login_title: 'Devi Tamil Admin',
     login_subtitle: 'Tamil Learning Platform Administration',
     login_username_label: 'Username / Email',
     login_username_placeholder: 'e.g. superadmin',
@@ -895,7 +895,7 @@ export const translations = {
     settings_pass_err_len: 'New password must be at least 6 characters long',
     settings_pass_err_fill: 'Please fill out all fields',
     settings_conn_heading: 'Backend API Connection',
-    settings_conn_desc: 'Connected to AGARAM Node.js + Express REST API:',
+    settings_conn_desc: 'Connected to DEVI TAMIL Node.js + Express REST API:',
 
     // File Upload Component
     upload_click: 'Click or drop to select a file',

@@ -185,7 +185,7 @@ export const SettingsPage: React.FC = () => {
           <span>{t('settings.backendConnection')}</span>
         </h3>
         <div style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '12px' }}>
-          AGARAM Node.js + Express REST API:
+          DEVI TAMIL Node.js + Express REST API:
         </div>
         <div style={{ background: 'var(--bg-muted)', padding: '10px 14px', borderRadius: 'var(--radius-md)', fontFamily: 'monospace', fontSize: '14px' }}>
           {apiUrl}
