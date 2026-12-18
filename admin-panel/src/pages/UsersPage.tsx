@@ -232,7 +232,6 @@ export const UsersPage: React.FC = () => {
                 <th>{t('users.childName')}</th>
                 <th>{t('users.userId')}</th>
                 <th>{t('users.email')}</th>
-                <th>{t('users.age')}</th>
                 <th>{t('users.stars')}</th>
                 <th>{t('users.quizzesTaken')}</th>
                 <th>{t('users.status')}</th>
@@ -243,13 +242,13 @@ export const UsersPage: React.FC = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: 'center', padding: '40px' }}>
+                  <td colSpan={8} style={{ textAlign: 'center', padding: '40px' }}>
                     <Loader2 className="spin" size={28} style={{ margin: '0 auto', color: 'var(--primary)' }} />
                   </td>
                 </tr>
               ) : filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
+                  <td colSpan={8} style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
                     {t('users.empty')}
                   </td>
                 </tr>
@@ -318,13 +317,6 @@ export const UsersPage: React.FC = () => {
                         ) : (
                           <span style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>-</span>
                         )}
-                      </td>
-
-                      {/* Age */}
-                      <td>
-                        <span className="badge badge-secondary" style={{ fontSize: '13px' }}>
-                          {u.age} {language === 'ta' ? 'வயது' : 'yrs'}
-                        </span>
                       </td>
 
                       {/* Total Stars (Clickable to Edit) */}
@@ -488,7 +480,7 @@ export const UsersPage: React.FC = () => {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div>
             <div className="form-group">
               <label className="form-label">{t('users.fieldEmail')}</label>
               <input
@@ -497,18 +489,6 @@ export const UsersPage: React.FC = () => {
                 placeholder="student@example.com"
                 value={currentStudent?.email || ''}
                 onChange={(e) => setCurrentStudent({ ...currentStudent, email: e.target.value })}
-              />
-            </div>
-            <div className="form-group">
-              <label className="form-label">{t('users.fieldAge')}</label>
-              <input
-                type="number"
-                min="2"
-                max="18"
-                className="form-control"
-                value={currentStudent?.age ?? 5}
-                onChange={(e) => setCurrentStudent({ ...currentStudent, age: parseInt(e.target.value, 10) || 5 })}
-                required
               />
             </div>
           </div>

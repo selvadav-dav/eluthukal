@@ -103,7 +103,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _showEditProfileDialog() {
     final nameController = TextEditingController(text: _profile.name);
-    int selectedAge = _profile.age;
     String selectedAvatar = _profile.avatarAsset;
 
     showModalBottomSheet(
@@ -273,47 +272,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 20),
-
-                    // Child's Age
-                    const Text(
-                      'வயது',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Center(
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        alignment: WrapAlignment.center,
-                        children: [3, 4, 5, 6, 7, 8].map((age) {
-                          final isSelected = selectedAge == age;
-                          return ChoiceChip(
-                            label: Text(
-                              '$age',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                                color: isSelected
-                                    ? Colors.white
-                                    : Colors.black87,
-                              ),
-                            ),
-                            selected: isSelected,
-                            selectedColor: const Color(0xFFFF9F1C),
-                            backgroundColor: const Color(0xFFF1F5F9),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            onSelected: (_) =>
-                                setModalState(() => selectedAge = age),
-                          );
-                        }).toList(),
-                      ),
-                    ),
                     const SizedBox(height: 24),
 
                     // Save Button
@@ -336,7 +294,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                           final updated = _profile.copyWith(
                             name: convertedName,
-                            age: selectedAge,
                             avatarAsset: selectedAvatar,
                           );
                           await _repo.saveUserProfile(updated);
@@ -345,7 +302,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             widget.progressService!.updateProfile(
                               name: convertedName,
                               avatarIndex: AppAvatar.getIndex(selectedAvatar),
-                              age: selectedAge,
                             );
                           }
 
@@ -446,27 +402,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
                             letterSpacing: 0.5,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-
-                        // Child Age
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.25),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Text(
-                            'வயது: ${_profile.age}',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
                           ),
                         ),
                         const SizedBox(height: 16),
